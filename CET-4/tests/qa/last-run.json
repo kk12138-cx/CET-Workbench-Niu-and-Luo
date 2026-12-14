@@ -1,0 +1,268 @@
+{
+  "status": "passed",
+  "startedAt": "2026-12-14T15:58:34.710Z",
+  "finishedAt": "2026-12-14T15:59:58.001Z",
+  "durationMs": 83291,
+  "baseUrl": "http://127.0.0.1:5173",
+  "edgePath": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+  "headless": true,
+  "viewport": {
+    "desktop": "1440x1000",
+    "mobile": "390x844"
+  },
+  "timezone": "Asia/Shanghai",
+  "locale": "zh-CN",
+  "summary": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "checks": 743,
+    "failedChecks": 0,
+    "screenshots": 26
+  },
+  "ttsWarnings": [],
+  "launchError": null,
+  "fatalError": null,
+  "tests": [
+    {
+      "suite": "desktop",
+      "name": "T01 总览与桌面导航（示例初始状态）",
+      "status": "passed",
+      "durationMs": 4967,
+      "checks": 55,
+      "failures": [],
+      "notes": [],
+      "error": null,
+      "consoleErrors": [],
+      "screenshots": [
+        "tests/qa/01-overview-desktop.png"
+      ],
+      "failureScreenshot": null
+    },
+    {
+      "suite": "desktop",
+      "name": "T02 词汇：闪卡翻面 / 评估 / 跳过",
+      "status": "passed",
+      "durationMs": 6573,
+      "checks": 41,
+      "failures": [],
+      "notes": [],
+      "error": null,
+      "consoleErrors": [],
+      "screenshots": [
+        "tests/qa/02-vocab-flash-back.png"
+      ],
+      "failureScreenshot": null
+    },
+    {
+      "suite": "desktop",
+      "name": "T03 词汇：词库搜索 / 筛选 / 分页 / 空状态 / 复习入口",
+      "status": "passed",
+      "durationMs": 3262,
+      "checks": 58,
+      "failures": [],
+      "notes": [],
+      "error": null,
+      "consoleErrors": [],
+      "screenshots": [
+        "tests/qa/03-vocab-list-mastered.png",
+        "tests/qa/04-vocab-empty-state.png"
+      ],
+      "failureScreenshot": null
+    },
+    {
+      "suite": "desktop",
+      "name": "T04 词汇：自测 10 题 / 反馈 / 结果 / 重测 / 退出",
+      "status": "passed",
+      "durationMs": 5032,
+      "checks": 54,
+      "failures": [],
+      "notes": [],
+      "error": null,
+      "consoleErrors": [],
+      "screenshots": [
+        "tests/qa/05-vocab-quiz-result.png"
+      ],
+      "failureScreenshot": null
+    },
+    {
+      "suite": "desktop",
+      "name": "T05 听力：l3 原文 / 作答 / 提交 / 解析 / 最佳分 / 重做",
+      "status": "passed",
+      "durationMs": 7627,
+      "checks": 59,
+      "failures": [],
+      "notes": [
+        "无头环境 TTS 探测：播放按钮 aria-label=\"暂停播放\"，播放器状态=\"正在播放 · 第 1 / 12 句\""
+      ],
+      "error": null,
+      "consoleErrors": [],
+      "screenshots": [
+        "tests/qa/06-listening-l3-submitted.png",
+        "tests/qa/07-listening-l3-best-retained.png"
+      ],
+      "failureScreenshot": null
+    },
+    {
+      "suite": "desktop",
+      "name": "T06 阅读：r3 作答 / 提交 / 解析 / 最佳分 / 重试",
+      "status": "passed",
+      "durationMs": 7149,
+      "checks": 53,
+      "failures": [],
+      "notes": [],
+      "error": null,
+      "consoleErrors": [],
+      "screenshots": [
+        "tests/qa/08-reading-r3-submitted.png",
+        "tests/qa/09-reading-r3-best-retained.png"
+      ],
+      "failureScreenshot": null
+    },
+    {
+      "suite": "desktop",
+      "name": "T07 写作：w1 词数拦截 / 提交 / 范文 / 持久化 / w2 草稿",
+      "status": "passed",
+      "durationMs": 4730,
+      "checks": 56,
+      "failures": [],
+      "notes": [],
+      "error": null,
+      "consoleErrors": [],
+      "screenshots": [
+        "tests/qa/10-writing-w1-done.png"
+      ],
+      "failureScreenshot": null
+    },
+    {
+      "suite": "desktop",
+      "name": "T08 翻译：t1 词数拦截 / 参考译文 / 提交 / 持久化",
+      "status": "passed",
+      "durationMs": 3208,
+      "checks": 38,
+      "failures": [],
+      "notes": [],
+      "error": null,
+      "consoleErrors": [],
+      "screenshots": [
+        "tests/qa/11-translation-t1-done.png"
+      ],
+      "failureScreenshot": null
+    },
+    {
+      "suite": "desktop",
+      "name": "T09 学习报告：指标 / 技能 / 徽章 / 时间线 / 导出",
+      "status": "passed",
+      "durationMs": 2232,
+      "checks": 65,
+      "failures": [],
+      "notes": [
+        "时间线首条原文：翻译 · 二十四节气 今天 23:59 54 词 · 25 分钟",
+        "时间线阅读条目原文：精读 · 破损之物的第二次生命 今天 23:59 0 / 5 题 · 8 分钟",
+        "时间线听力条目原文：精听 · 刷手机背后的隐藏成本 今天 23:58 0 / 4 题 · 11 分钟",
+        "导出文件 cet4-study-backup-2026-12-14.json 解析成功（activity=21 条）"
+      ],
+      "error": null,
+      "consoleErrors": [],
+      "screenshots": [
+        "tests/qa/12-report-completed.png"
+      ],
+      "failureScreenshot": null
+    },
+    {
+      "suite": "desktop",
+      "name": "T10 总览联动：完成 l3/r3/w1/t1 后的清单与统计",
+      "status": "passed",
+      "durationMs": 1859,
+      "checks": 34,
+      "failures": [],
+      "notes": [],
+      "error": null,
+      "consoleErrors": [],
+      "screenshots": [
+        "tests/qa/13-overview-progress.png"
+      ],
+      "failureScreenshot": null
+    },
+    {
+      "suite": "desktop",
+      "name": "T11 设置：打开关闭 / 改名 / 目标日 / 日词量 / 持久化",
+      "status": "passed",
+      "durationMs": 3408,
+      "checks": 40,
+      "failures": [],
+      "notes": [],
+      "error": null,
+      "consoleErrors": [],
+      "screenshots": [
+        "tests/qa/14-settings-modal.png",
+        "tests/qa/15-overview-after-settings.png"
+      ],
+      "failureScreenshot": null
+    },
+    {
+      "suite": "desktop",
+      "name": "T12 清空进度：全新状态 / 空报告 / 空词库 / 草稿清零",
+      "status": "passed",
+      "durationMs": 7223,
+      "checks": 78,
+      "failures": [],
+      "notes": [],
+      "error": null,
+      "consoleErrors": [],
+      "screenshots": [
+        "tests/qa/16-overview-fresh.png",
+        "tests/qa/17-report-empty.png"
+      ],
+      "failureScreenshot": null
+    },
+    {
+      "suite": "desktop",
+      "name": "T13 载入示例：示例报告 / 恢复默认设置 / 最终回归",
+      "status": "passed",
+      "durationMs": 6999,
+      "checks": 89,
+      "failures": [],
+      "notes": [],
+      "error": null,
+      "consoleErrors": [],
+      "screenshots": [
+        "tests/qa/18-demo-restored-overview.png",
+        "tests/qa/19-report-demo.png",
+        "tests/qa/20-final-demo-default.png"
+      ],
+      "failureScreenshot": null
+    },
+    {
+      "suite": "mobile",
+      "name": "T14 移动端 390×844：抽屉导航 / 无横向溢出",
+      "status": "passed",
+      "durationMs": 17716,
+      "checks": 23,
+      "failures": [],
+      "notes": [
+        "移动端溢出检测 [总览]：viewWidth=390, docScroll=390, bodyScroll=390",
+        "移动端溢出检测 [词汇（闪卡）]：viewWidth=390, docScroll=390, bodyScroll=390",
+        "移动端溢出检测 [词汇（词库列表）]：viewWidth=390, docScroll=390, bodyScroll=390",
+        "移动端溢出检测 [阅读列表]：viewWidth=390, docScroll=390, bodyScroll=390",
+        "移动端溢出检测 [听力列表]：viewWidth=390, docScroll=390, bodyScroll=390",
+        "移动端溢出检测 [听力练习 l3]：viewWidth=390, docScroll=390, bodyScroll=390",
+        "移动端溢出检测 [写作]：viewWidth=390, docScroll=390, bodyScroll=390",
+        "移动端溢出检测 [翻译]：viewWidth=390, docScroll=390, bodyScroll=390",
+        "移动端溢出检测 [学习报告]：viewWidth=390, docScroll=390, bodyScroll=390",
+        "移动端溢出检测 [阅读练习 r3]：viewWidth=390, docScroll=390, bodyScroll=390"
+      ],
+      "error": null,
+      "consoleErrors": [],
+      "screenshots": [
+        "tests/qa/mobile-01-overview.png",
+        "tests/qa/mobile-02-drawer.png",
+        "tests/qa/mobile-03-vocab.png",
+        "tests/qa/mobile-04-vocab-list.png",
+        "tests/qa/mobile-05-reading.png",
+        "tests/qa/mobile-06-report.png"
+      ],
+      "failureScreenshot": null
+    }
+  ]
+}

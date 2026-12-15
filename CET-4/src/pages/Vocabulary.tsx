@@ -14,6 +14,7 @@ import {
   X,
   type LucideIcon,
 } from 'lucide-react';
+import { Glass } from 'glisse';
 import { AudioButton } from '../components/AudioButton';
 import { PageHeading } from '../components/PageHeading';
 import { QuizPanel } from '../components/QuizPanel';
@@ -197,8 +198,10 @@ export function Vocabulary() {
       </div>
 
       {tab === 'cards' && (
-        <section
+        <Glass
+          variant="regular"
           className="vocab-panel vocab-panel--cards"
+          role="region"
           aria-label="闪卡学习"
           data-testid="flash-panel"
         >
@@ -404,12 +407,14 @@ export function Vocabulary() {
               </div>
             )}
           </div>
-        </section>
+        </Glass>
       )}
 
       {tab === 'list' && (
-        <section
+        <Glass
+          variant="regular"
           className="vocab-panel vocab-panel--list"
+          role="region"
           aria-label="词库列表"
           data-testid="list-panel"
         >
@@ -614,12 +619,14 @@ export function Vocabulary() {
               </div>
             </>
           )}
-        </section>
+        </Glass>
       )}
 
       {tab === 'quiz' && (
-        <section
+        <Glass
+          variant="regular"
           className="vocab-panel vocab-panel--quiz"
+          role="region"
           aria-label="词汇自测"
           data-testid="quiz-panel"
         >
@@ -630,7 +637,7 @@ export function Vocabulary() {
               setFlipped(false);
             }}
           />
-        </section>
+        </Glass>
       )}
     </div>
   );

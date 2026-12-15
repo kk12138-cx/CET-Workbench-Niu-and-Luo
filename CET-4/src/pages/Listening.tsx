@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Glass } from 'glisse';
 import {
   ArrowLeft,
   ArrowRight,
@@ -101,6 +102,7 @@ function ListeningList() {
               className={`listening-row ${result ? 'is-done' : ''}`}
               data-testid={`listening-card-${exercise.id}`}
             >
+              <Glass variant="regular" className="listening-row-glass">
               <span className="listening-index" aria-hidden>
                 0{index + 1}
               </span>
@@ -159,12 +161,18 @@ function ListeningList() {
                   <ArrowRight size={14} aria-hidden />
                 </span>
               </div>
+              </Glass>
             </a>
           );
         })}
       </div>
 
-      <section className="listen-method" aria-labelledby="listen-method-title">
+      <Glass
+        variant="regular"
+        className="listen-method"
+        role="region"
+        aria-labelledby="listen-method-title"
+      >
         <div className="listen-method-head">
           <span className="section-kicker section-kicker--light">
             HOW TO LISTEN
@@ -195,7 +203,7 @@ function ListeningList() {
             </div>
           </div>
         </div>
-      </section>
+      </Glass>
     </div>
   );
 }
@@ -467,10 +475,12 @@ function ListeningPractice({ exercise }: { exercise: ListeningExercise }) {
         </div>
       </div>
 
-      <section
+      <Glass
+        variant="regular"
         className={`listen-player ${isPlaying ? 'is-playing' : ''} ${
           isPaused ? 'is-paused' : ''
         }`}
+        role="region"
         aria-label="听力播放器"
       >
         <div className="listen-player-top">
@@ -556,7 +566,7 @@ function ListeningPractice({ exercise }: { exercise: ListeningExercise }) {
           </span>
           <span>先听，再看原文</span>
         </div>
-      </section>
+      </Glass>
 
       {speechNote && (
         <p className="speech-note" role="status">
@@ -571,7 +581,12 @@ function ListeningPractice({ exercise }: { exercise: ListeningExercise }) {
       </div>
 
       {showScript && (
-        <section className="listen-transcript" aria-label="听力原文">
+        <Glass
+          variant="regular"
+          className="listen-transcript"
+          role="region"
+          aria-label="听力原文"
+        >
           <div className="transcript-head">
             <div>
               <span className="panel-kicker">TRANSCRIPT</span>
@@ -608,10 +623,15 @@ function ListeningPractice({ exercise }: { exercise: ListeningExercise }) {
               </li>
             ))}
           </ol>
-        </section>
+        </Glass>
       )}
 
-      <section className="listen-questions" aria-labelledby="listen-questions-title">
+      <Glass
+        variant="regular"
+        className="listen-questions"
+        role="region"
+        aria-labelledby="listen-questions-title"
+      >
         <div className="section-head">
           <div>
             <span className="section-kicker">COMPREHENSION</span>
@@ -705,7 +725,7 @@ function ListeningPractice({ exercise }: { exercise: ListeningExercise }) {
             </div>
           </div>
         )}
-      </section>
+      </Glass>
     </div>
   );
 }

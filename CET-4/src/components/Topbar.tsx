@@ -5,6 +5,7 @@ import {
   Menu,
   Sparkles,
 } from 'lucide-react';
+import { Glass } from 'glisse';
 import { formatTopbarDate, pad2 } from '../lib/date';
 import { getInitials } from '../lib/text';
 import { useStudy } from '../state/StudyContext';
@@ -31,7 +32,7 @@ export function Topbar({ page, onOpenSettings, onOpenSidebar }: TopbarProps) {
   const initials = getInitials(state.name);
 
   return (
-    <header className="topbar">
+    <Glass className="topbar" variant="regular" role="banner">
       <div className="topbar-left">
         <button
           type="button"
@@ -96,6 +97,6 @@ export function Topbar({ page, onOpenSettings, onOpenSidebar }: TopbarProps) {
           <ChevronDown size={15} aria-hidden className="profile-chevron" />
         </button>
       </div>
-    </header>
+    </Glass>
   );
 }

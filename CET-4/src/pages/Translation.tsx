@@ -1,4 +1,5 @@
 import { useEffect, useState, type ChangeEvent } from 'react';
+import { Glass } from 'glisse';
 import {
   BookOpen,
   Check,
@@ -131,7 +132,12 @@ function TranslationWorkspace({ prompt }: { prompt: TranslationPrompt }) {
       </div>
 
       <div className="write-layout">
-        <aside className="write-prompt-card trans-source-card" aria-label="翻译原文与提示">
+        <Glass
+          variant="regular"
+          className="write-prompt-card trans-source-card"
+          role="complementary"
+          aria-label="翻译原文与提示"
+        >
           <div className="write-prompt-head">
             <span className="panel-kicker">
               TRANSLATION TASK 0{promptIndex + 1}
@@ -181,10 +187,10 @@ function TranslationWorkspace({ prompt }: { prompt: TranslationPrompt }) {
               ))}
             </ul>
           </div>
-        </aside>
+        </Glass>
 
         <section className="write-workspace" aria-label="翻译作答区">
-          <div className="write-editor-card">
+          <Glass variant="regular" className="write-editor-card">
             <div className="write-editor-head">
               <div>
                 <span className="panel-kicker">YOUR TRANSLATION</span>
@@ -264,11 +270,13 @@ function TranslationWorkspace({ prompt }: { prompt: TranslationPrompt }) {
                 </button>
               </div>
             </div>
-          </div>
+          </Glass>
 
           {showReference && (
-            <section
+            <Glass
+              variant="regular"
               className="sample-card sample-card--reference"
+              role="region"
               aria-labelledby="reference-title"
               data-testid="reference-translation"
             >
@@ -293,7 +301,7 @@ function TranslationWorkspace({ prompt }: { prompt: TranslationPrompt }) {
               <p className="sample-foot">
                 翻译没有唯一答案。对照参考译文时，重点检查信息是否完整、时态是否一致、搭配是否自然。
               </p>
-            </section>
+            </Glass>
           )}
         </section>
       </div>

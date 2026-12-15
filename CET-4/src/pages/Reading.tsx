@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Glass } from 'glisse';
 import {
   ArrowLeft,
   ArrowRight,
@@ -87,6 +88,7 @@ function ReadingList() {
               }`}
               data-testid={`reading-card-${passage.id}`}
             >
+              <Glass variant="regular" className="reading-card-glass">
               <div className="reading-card-top">
                 <span className="reading-index">
                   0{index + 1}
@@ -140,12 +142,18 @@ function ReadingList() {
                   <ArrowRight size={15} aria-hidden />
                 </span>
               </div>
+              </Glass>
             </a>
           );
         })}
       </div>
 
-      <section className="reading-tips" aria-labelledby="reading-tips-title">
+      <Glass
+        variant="regular"
+        className="reading-tips"
+        role="region"
+        aria-labelledby="reading-tips-title"
+      >
         <div className="reading-tips-head">
           <span className="section-kicker">HOW TO READ</span>
           <h2 id="reading-tips-title">阅读小贴士</h2>
@@ -179,7 +187,7 @@ function ReadingList() {
             </div>
           </div>
         </div>
-      </section>
+      </Glass>
     </div>
   );
 }
@@ -275,7 +283,7 @@ function ReadingPractice({ passage }: { passage: ReadingPassage }) {
       </div>
 
       <div className="read-layout">
-        <article className="read-paper">
+        <Glass variant="regular" className="read-paper" role="article">
           <div className="read-paper-top">
             <span
               className={`tag tag--diff-${DIFFICULTY_CLASS[passage.difficulty]}`}
@@ -317,9 +325,14 @@ function ReadingPractice({ passage }: { passage: ReadingPassage }) {
               ))}
             </div>
           </details>
-        </article>
+        </Glass>
 
-        <aside className="read-question-panel" aria-label="阅读题目">
+        <Glass
+          variant="regular"
+          className="read-question-panel"
+          role="complementary"
+          aria-label="阅读题目"
+        >
           <div className="question-panel-head">
             <div>
               <span className="panel-kicker">QUESTIONS</span>
@@ -411,7 +424,7 @@ function ReadingPractice({ passage }: { passage: ReadingPassage }) {
               </div>
             </div>
           )}
-        </aside>
+        </Glass>
       </div>
     </div>
   );

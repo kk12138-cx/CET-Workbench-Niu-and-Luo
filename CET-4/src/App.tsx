@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
+import { LiquidBackground } from './components/LiquidBackground';
 import { SettingsModal } from './components/SettingsModal';
 import { Sidebar } from './components/Sidebar';
 import { Topbar } from './components/Topbar';
 import { cancelSpeech } from './lib/speech';
+import { useStudy } from './state/StudyContext';
 import { Listening } from './pages/Listening';
 import { Overview } from './pages/Overview';
 import { Reading } from './pages/Reading';
@@ -45,6 +47,7 @@ function parseHash(): Route {
 }
 
 export default function App() {
+  const { state } = useStudy();
   const [route, setRoute] = useState<Route>(() => parseHash());
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -59,6 +62,12 @@ export default function App() {
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
+
+  // The glass level is a document-wide setting: every Glisse surface reads
+  // its fill from the custom properties under this attribute.
+  useEffect(() => {
+    document.documentElement.dataset.glass = state.glassLevel;
+  }, [state.glassLevel]);
 
   useEffect(() => {
     cancelSpeech();
@@ -106,6 +115,8 @@ export default function App() {
 
   return (
     <div className="app-shell">
+      <LiquidBackground />
+
       <a
         className="skip-link"
         href="#main-content"

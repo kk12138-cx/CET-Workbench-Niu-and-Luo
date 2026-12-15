@@ -16,6 +16,7 @@ import {
   Sprout,
   type LucideIcon,
 } from 'lucide-react';
+import { Glass, Progress } from 'glisse';
 import { PageHeading } from '../components/PageHeading';
 import { WeeklyChart } from '../components/WeeklyChart';
 import { listeningExercises } from '../data/listening';
@@ -272,7 +273,7 @@ export function Report({ onOpenSettings }: ReportProps) {
       )}
 
       <section className="report-metrics" aria-label="学习数据总览">
-        <div className="metric-card metric-card--dark">
+        <Glass variant="regular" className="metric-card metric-card--dark">
           <span className="metric-icon" aria-hidden>
             <Clock3 size={19} />
           </span>
@@ -282,8 +283,8 @@ export function Report({ onOpenSettings }: ReportProps) {
             <small>分钟</small>
           </div>
           <p className="metric-note">今天已专注 {stats.todayMinutes} 分钟</p>
-        </div>
-        <div className="metric-card">
+        </Glass>
+        <Glass variant="regular" className="metric-card">
           <span className="metric-icon metric-icon--orange" aria-hidden>
             <BookMarked size={19} />
           </span>
@@ -293,8 +294,8 @@ export function Report({ onOpenSettings }: ReportProps) {
             <small>/ {vocabulary.length} 词</small>
           </div>
           <p className="metric-note">还有 {stats.learningCount} 个词在复习队列</p>
-        </div>
-        <div className="metric-card">
+        </Glass>
+        <Glass variant="regular" className="metric-card">
           <span className="metric-icon metric-icon--green" aria-hidden>
             <CheckCircle2 size={19} />
           </span>
@@ -307,8 +308,8 @@ export function Report({ onOpenSettings }: ReportProps) {
             听力 {stats.listeningCompleted} · 阅读 {stats.readingCompleted} · 写译{' '}
             {writingAndTranslationDone}
           </p>
-        </div>
-        <div className="metric-card">
+        </Glass>
+        <Glass variant="regular" className="metric-card">
           <span className="metric-icon metric-icon--gold" aria-hidden>
             <Flame size={19} />
           </span>
@@ -318,12 +319,14 @@ export function Report({ onOpenSettings }: ReportProps) {
             <small>天</small>
           </div>
           <p className="metric-note">近 7 天累计学习 {weekTotal} 分钟</p>
-        </div>
+        </Glass>
       </section>
 
       <div className="report-two-col">
-        <section
+        <Glass
+          variant="regular"
           className="panel report-chart-card"
+          role="region"
           aria-labelledby="report-week-title"
         >
           <div className="panel-head">
@@ -340,10 +343,12 @@ export function Report({ onOpenSettings }: ReportProps) {
             <Sparkles size={14} aria-hidden />
             {weeklyInsight}
           </p>
-        </section>
+        </Glass>
 
-        <section
+        <Glass
+          variant="regular"
           className="panel report-skills-card"
+          role="region"
           aria-labelledby="report-skills-title"
         >
           <div className="panel-head">
@@ -372,16 +377,12 @@ export function Report({ onOpenSettings }: ReportProps) {
                     </span>
                     <strong>{skill.percent}%</strong>
                   </div>
-                  <div
+                  <Progress
                     className={`progress skill-progress skill-progress--${skill.tone}`}
-                    role="progressbar"
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    aria-valuenow={skill.percent}
+                    value={skill.percent}
+                    max={100}
                     aria-label={`${skill.label}进度`}
-                  >
-                    <span style={{ width: `${skill.percent}%` }} />
-                  </div>
+                  />
                   <small className="skill-detail">{skill.detail}</small>
                 </div>
               );
@@ -390,12 +391,14 @@ export function Report({ onOpenSettings }: ReportProps) {
           <p className="skill-note">
             整体进度按「已掌握词汇 + 已完成练习」占全部学习任务的比例计算。
           </p>
-        </section>
+        </Glass>
       </div>
 
       <div className="report-two-col report-two-col--bottom">
-        <section
+        <Glass
+          variant="regular"
           className="panel report-achievements"
+          role="region"
           aria-labelledby="report-achievements-title"
         >
           <div className="panel-head">
@@ -443,10 +446,12 @@ export function Report({ onOpenSettings }: ReportProps) {
               );
             })}
           </div>
-        </section>
+        </Glass>
 
-        <section
+        <Glass
+          variant="regular"
           className="panel report-timeline"
+          role="region"
           aria-labelledby="report-timeline-title"
         >
           <div className="panel-head">
@@ -497,7 +502,7 @@ export function Report({ onOpenSettings }: ReportProps) {
               })}
             </ol>
           )}
-        </section>
+        </Glass>
       </div>
     </div>
   );

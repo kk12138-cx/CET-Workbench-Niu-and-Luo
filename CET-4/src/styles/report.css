@@ -1,15 +1,30 @@
+/* ============================================================
+   Report page · inner surfaces for the Liquid Glass skin
+   The page's top-level tiles and panels are Glisse <Glass>
+   surfaces (material + rim come from glass.css). Everything in
+   here is content sitting on that glass: translucent whites,
+   white hairlines and a soft inner highlight. glass.css is
+   imported after this file, so rules that overlap with it are
+   scoped under .page-report (or beat it on specificity).
+   ============================================================ */
+
 /* ---------- demo note ---------- */
 
-.demo-banner {
+.page-report .demo-banner {
   display: flex;
   align-items: center;
   gap: 9px;
   flex-wrap: wrap;
   margin-bottom: 17px;
   padding: 10px 13px;
-  border: 1px solid rgba(233, 104, 59, 0.2);
+  border: 0.5px solid rgb(255 255 255 / 0.6);
   border-radius: 15px;
-  background: rgba(247, 226, 213, 0.62);
+  background: rgb(255 242 233 / calc(0.5 * var(--glass-fill-k, 1)));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.65),
+    0 16px 32px -28px rgb(23 54 44 / 0.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.35);
+  backdrop-filter: blur(16px) saturate(1.35);
 }
 
 .demo-banner-icon {
@@ -39,6 +54,8 @@
   margin-bottom: 17px;
 }
 
+/* Layout only: the four tiles are <Glass> surfaces, so their
+   background, rim and frost come from glass.css. */
 .metric-card {
   position: relative;
   display: flex;
@@ -46,23 +63,11 @@
   min-height: 156px;
   padding: 16px 16px 13px;
   overflow: hidden;
-  border: 1px solid var(--line);
   border-radius: 22px;
-  background: var(--card);
-  box-shadow: var(--shadow-card);
 }
 
 .metric-card--dark {
-  border-color: transparent;
-  background-color: #17362c;
-  background-image: radial-gradient(
-      rgba(255, 255, 255, 0.055) 0.8px,
-      transparent 0.8px
-    ),
-    linear-gradient(155deg, #1b4034 0%, #16362b 58%, #122c24 100%);
-  background-size: 18px 18px, auto;
   color: #f5f0e4;
-  box-shadow: 0 22px 42px -30px rgba(17, 42, 34, 0.75);
 }
 
 .metric-card--dark::after {
@@ -87,28 +92,32 @@
   width: 35px;
   height: 35px;
   margin-bottom: 9px;
+  border: 0.5px solid rgb(255 255 255 / 0.65);
   border-radius: 11px;
-  background: var(--paper);
+  background: rgb(255 255 255 / calc(0.46 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7);
   color: var(--ink-3);
 }
 
-.metric-icon--orange {
-  background: #f7e2d5;
+.page-report .metric-icon--orange {
+  background: rgb(247 226 213 / calc(0.62 * var(--glass-fill-k, 1)));
   color: #b84720;
 }
 
-.metric-icon--green {
-  background: #e3ecdf;
+.page-report .metric-icon--green {
+  background: rgb(227 236 223 / calc(0.62 * var(--glass-fill-k, 1)));
   color: #3f6a51;
 }
 
-.metric-icon--gold {
-  background: #f4e9ca;
+.page-report .metric-icon--gold {
+  background: rgb(244 233 202 / calc(0.62 * var(--glass-fill-k, 1)));
   color: #8b671f;
 }
 
-.metric-card--dark .metric-icon {
-  background: rgba(255, 255, 255, 0.11);
+.page-report .metric-card--dark .metric-icon {
+  border-color: rgb(255 255 255 / 0.18);
+  background: rgb(255 255 255 / calc(0.12 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16);
   color: #f3c39f;
 }
 
@@ -197,15 +206,18 @@
   flex-direction: column;
 }
 
-.weekly-insight {
+.page-report .weekly-insight {
   display: flex;
   align-items: flex-start;
   gap: 6px;
   margin-top: auto;
   padding: 9px 10px;
-  border: 1px dashed rgba(23, 54, 44, 0.14);
+  border: 0.5px solid rgb(255 255 255 / 0.55);
   border-radius: 12px;
-  background: rgba(244, 239, 227, 0.55);
+  background: rgb(255 255 255 / calc(0.34 * var(--glass-fill-k, 1)));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    0 10px 22px -24px rgb(23 54 44 / 0.35);
   font-size: 11.5px;
   line-height: 1.6;
   color: var(--ink-3);
@@ -234,7 +246,7 @@
   padding: 7px 4px 0;
   background-image: linear-gradient(
     to top,
-    rgba(23, 54, 44, 0.065) 1px,
+    rgb(255 255 255 / calc(0.48 * var(--glass-fill-k, 1))) 1px,
     transparent 1px
   );
   background-size: 100% 25%;
@@ -275,21 +287,36 @@
   min-height: 0;
 }
 
+/* A frosted well for each day's bar; glass.css also shares a
+   border-color for .weekly-bar-track, so this is scoped. */
+.page-report .weekly-bar-track {
+  border: 0.5px solid rgb(255 255 255 / 0.5);
+  border-radius: 9px;
+  background: rgb(255 255 255 / calc(0.26 * var(--glass-fill-k, 1)));
+  box-shadow:
+    inset 0 1px 2px rgb(15 40 32 / 0.06),
+    inset 0 -1px 0 rgb(255 255 255 / 0.35);
+}
+
 .weekly-bar {
   width: 100%;
   min-height: 3px;
-  border-radius: 8px 8px 4px 4px;
+  border-radius: 9px;
   background: linear-gradient(180deg, #bfcebb, #9db09a);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.42);
   transition: height 0.6s cubic-bezier(0.22, 0.8, 0.3, 1);
 }
 
 .weekly-col.is-today .weekly-bar {
   background: linear-gradient(180deg, #f38d63, #e9683b);
-  box-shadow: 0 8px 16px -10px rgba(233, 104, 59, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    0 8px 16px -10px rgba(233, 104, 59, 0.65);
 }
 
 .weekly-col.is-empty .weekly-bar {
-  background: rgba(23, 54, 44, 0.1);
+  background: rgb(23 54 44 / 0.14);
+  box-shadow: none;
 }
 
 .weekly-weekday {
@@ -310,14 +337,14 @@
   color: var(--ink);
 }
 
-.weekly-foot {
+.page-report .weekly-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   flex-wrap: wrap;
   padding-top: 8px;
-  border-top: 1px dashed var(--line);
+  border-top: 0.5px solid rgb(255 255 255 / 0.5);
   font-size: 11px;
   color: var(--muted);
 }
@@ -360,8 +387,12 @@
 
 .overall-chip {
   padding: 4px 9px;
+  border: 0.5px solid rgb(255 255 255 / 0.22);
   border-radius: 999px;
-  background: var(--ink);
+  background: rgb(20 42 34 / 0.82);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    0 8px 16px -12px rgb(10 30 24 / 0.5);
   font-size: 10.5px;
   font-weight: 700;
   color: #fbf7ed;
@@ -403,33 +434,35 @@
   justify-content: center;
   width: 25px;
   height: 25px;
+  border: 0.5px solid rgb(255 255 255 / 0.6);
   border-radius: 8px;
-  background: var(--paper);
+  background: rgb(255 255 255 / calc(0.42 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.65);
   color: var(--ink-3);
 }
 
-.skill-icon--orange {
-  background: #f7e2d5;
+.page-report .skill-icon--orange {
+  background: rgb(247 226 213 / calc(0.62 * var(--glass-fill-k, 1)));
   color: #b84720;
 }
 
-.skill-icon--green {
-  background: #e3ecdf;
+.page-report .skill-icon--green {
+  background: rgb(227 236 223 / calc(0.62 * var(--glass-fill-k, 1)));
   color: #3f6a51;
 }
 
-.skill-icon--gold {
-  background: #f4e9ca;
+.page-report .skill-icon--gold {
+  background: rgb(244 233 202 / calc(0.62 * var(--glass-fill-k, 1)));
   color: #8b671f;
 }
 
-.skill-icon--blue {
-  background: #e2eaee;
+.page-report .skill-icon--blue {
+  background: rgb(226 234 238 / calc(0.62 * var(--glass-fill-k, 1)));
   color: #3f6178;
 }
 
-.skill-icon--rose {
-  background: #f2dedb;
+.page-report .skill-icon--rose {
+  background: rgb(242 222 219 / calc(0.62 * var(--glass-fill-k, 1)));
   color: #9d4d46;
 }
 
@@ -440,28 +473,36 @@
   color: var(--ink);
 }
 
+/* Skill bars are Glisse <Progress>: the rail comes from glass.css,
+   these rules keep each module's tone on its .lg-progress-fill. They
+   are scoped so they outrank glass.css's generic .lg-progress-fill
+   (glass.css is imported after this file). */
 .skill-progress {
-  height: 6px;
+  height: 7px;
 }
 
-.skill-progress--orange > span {
-  background: var(--orange);
+.page-report .skill-progress > .lg-progress-fill {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.42);
 }
 
-.skill-progress--green > span {
-  background: #6f967d;
+.page-report .skill-progress--orange > .lg-progress-fill {
+  background: linear-gradient(90deg, #ffb078, var(--orange));
 }
 
-.skill-progress--gold > span {
-  background: #d6a23d;
+.page-report .skill-progress--green > .lg-progress-fill {
+  background: linear-gradient(90deg, #96b7a2, #6f967d);
 }
 
-.skill-progress--blue > span {
-  background: #64879c;
+.page-report .skill-progress--gold > .lg-progress-fill {
+  background: linear-gradient(90deg, #e8c06c, #d6a23d);
 }
 
-.skill-progress--rose > span {
-  background: #c47b73;
+.page-report .skill-progress--blue > .lg-progress-fill {
+  background: linear-gradient(90deg, #8fb0c2, #64879c);
+}
+
+.page-report .skill-progress--rose > .lg-progress-fill {
+  background: linear-gradient(90deg, #dba49d, #c47b73);
 }
 
 .skill-detail {
@@ -470,10 +511,10 @@
   color: var(--muted);
 }
 
-.skill-note {
+.page-report .skill-note {
   margin-top: 12px;
   padding-top: 9px;
-  border-top: 1px dashed var(--line);
+  border-top: 0.5px solid rgb(255 255 255 / 0.5);
   font-size: 11px;
   line-height: 1.6;
   color: var(--muted);
@@ -488,30 +529,42 @@
   margin-top: 12px;
 }
 
-.badge-card {
+.page-report .badge-card {
   display: flex;
   align-items: flex-start;
   gap: 8px;
   padding: 9px 10px;
-  border: 1px solid var(--line);
+  border: 0.5px solid rgb(255 255 255 / 0.5);
   border-radius: 14px;
-  background: rgba(255, 253, 248, 0.68);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background: rgb(255 255 255 / calc(0.24 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.42);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
 }
 
-.badge-card.is-unlocked {
-  border-color: rgba(23, 54, 44, 0.15);
-  background: var(--white);
-  box-shadow: 0 8px 18px -22px rgba(23, 54, 44, 0.55);
+.page-report .badge-card.is-unlocked {
+  border-color: rgb(255 255 255 / 0.72);
+  background: rgb(255 255 255 / calc(0.46 * var(--glass-fill-k, 1)));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.78),
+    0 10px 20px -22px rgb(23 54 44 / 0.55);
 }
 
-.badge-card.is-unlocked:hover {
+.page-report .badge-card.is-unlocked:hover {
   transform: translateY(-2px);
+  background: rgb(255 255 255 / calc(0.58 * var(--glass-fill-k, 1)));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.85),
+    0 14px 24px -20px rgb(23 54 44 / 0.45);
 }
 
-.badge-card.is-locked {
+.page-report .badge-card.is-locked {
   border-style: dashed;
-  background: rgba(244, 239, 227, 0.35);
+  border-color: rgb(255 255 255 / 0.5);
+  background: rgb(255 255 255 / calc(0.12 * var(--glass-fill-k, 1)));
+  box-shadow: none;
 }
 
 .badge-icon {
@@ -522,33 +575,35 @@
   width: 33px;
   height: 33px;
   flex-shrink: 0;
+  border: 0.5px solid rgb(255 255 255 / 0.6);
   border-radius: 10px;
-  background: var(--paper);
+  background: rgb(255 255 255 / calc(0.42 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.65);
   color: var(--ink-3);
 }
 
-.badge-icon--orange {
-  background: #f7e2d5;
+.page-report .badge-icon--orange {
+  background: rgb(247 226 213 / calc(0.62 * var(--glass-fill-k, 1)));
   color: #b84720;
 }
 
-.badge-icon--green {
-  background: #e3ecdf;
+.page-report .badge-icon--green {
+  background: rgb(227 236 223 / calc(0.62 * var(--glass-fill-k, 1)));
   color: #3f6a51;
 }
 
-.badge-icon--gold {
-  background: #f4e9ca;
+.page-report .badge-icon--gold {
+  background: rgb(244 233 202 / calc(0.62 * var(--glass-fill-k, 1)));
   color: #8b671f;
 }
 
-.badge-icon--blue {
-  background: #e2eaee;
+.page-report .badge-icon--blue {
+  background: rgb(226 234 238 / calc(0.62 * var(--glass-fill-k, 1)));
   color: #3f6178;
 }
 
-.badge-icon--rose {
-  background: #f2dedb;
+.page-report .badge-icon--rose {
+  background: rgb(242 222 219 / calc(0.62 * var(--glass-fill-k, 1)));
   color: #9d4d46;
 }
 
@@ -566,9 +621,10 @@
   justify-content: center;
   width: 15px;
   height: 15px;
-  border: 1px solid var(--line);
+  border: 0.5px solid rgb(255 255 255 / 0.9);
   border-radius: 50%;
-  background: var(--card);
+  background: rgb(255 255 255 / calc(0.86 * (0.5 + 0.5 * var(--glass-fill-k, 1))));
+  box-shadow: 0 4px 8px -5px rgb(15 40 32 / 0.45);
   color: var(--muted);
 }
 
@@ -591,25 +647,29 @@
   color: var(--muted);
 }
 
-.badge-progress {
+.page-report .badge-progress {
   display: inline-block;
   margin-top: 4px;
   padding: 1px 6px;
+  border: 0.5px solid rgb(255 255 255 / 0.55);
   border-radius: 999px;
-  background: var(--orange-tint);
+  background: rgb(251 240 232 / calc(0.72 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6);
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.02em;
   color: var(--orange-strong);
 }
 
-.badge-card.is-unlocked .badge-progress {
-  background: var(--success-soft);
+.page-report .badge-card.is-unlocked .badge-progress {
+  border-color: rgb(255 255 255 / 0.65);
+  background: rgb(228 239 231 / calc(0.78 * var(--glass-fill-k, 1)));
   color: #2f6144;
 }
 
-.badge-card.is-locked .badge-progress {
-  background: var(--paper);
+.page-report .badge-card.is-locked .badge-progress {
+  border-color: rgb(255 255 255 / 0.5);
+  background: rgb(255 255 255 / calc(0.4 * var(--glass-fill-k, 1)));
   color: var(--muted);
 }
 
@@ -618,20 +678,21 @@
 .timeline-list {
   display: flex;
   flex-direction: column;
+  gap: 4px;
   margin-top: 10px;
 }
 
-.timeline-item {
+/* Frosted rows: subtle translucent fill, white hairline and inner
+   highlight. Scoped so it wins over glass.css's shared border-color. */
+.page-report .timeline-item {
   display: flex;
   align-items: flex-start;
   gap: 9px;
-  padding: 8px 0;
-  border-bottom: 1px dashed rgba(23, 54, 44, 0.09);
-}
-
-.timeline-item:last-child {
-  padding-bottom: 0;
-  border-bottom: 0;
+  padding: 6px 9px;
+  border: 0.5px solid rgb(255 255 255 / 0.42);
+  border-radius: 12px;
+  background: rgb(255 255 255 / calc(0.2 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.36);
 }
 
 .timeline-icon {
@@ -641,38 +702,40 @@
   width: 31px;
   height: 31px;
   flex-shrink: 0;
+  border: 0.5px solid rgb(255 255 255 / 0.6);
   border-radius: 10px;
-  background: var(--paper);
+  background: rgb(255 255 255 / calc(0.42 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.65);
   color: var(--ink-3);
 }
 
-.timeline-icon--vocab {
-  background: #f7e2d5;
+.page-report .timeline-icon--vocab {
+  background: rgb(247 226 213 / calc(0.62 * var(--glass-fill-k, 1)));
   color: #b84720;
 }
 
-.timeline-icon--listening {
-  background: #e3ecdf;
+.page-report .timeline-icon--listening {
+  background: rgb(227 236 223 / calc(0.62 * var(--glass-fill-k, 1)));
   color: #3f6a51;
 }
 
-.timeline-icon--reading {
-  background: #f4e9ca;
+.page-report .timeline-icon--reading {
+  background: rgb(244 233 202 / calc(0.62 * var(--glass-fill-k, 1)));
   color: #8b671f;
 }
 
-.timeline-icon--writing {
-  background: #e2eaee;
+.page-report .timeline-icon--writing {
+  background: rgb(226 234 238 / calc(0.62 * var(--glass-fill-k, 1)));
   color: #3f6178;
 }
 
-.timeline-icon--translation {
-  background: #f2dedb;
+.page-report .timeline-icon--translation {
+  background: rgb(242 222 219 / calc(0.62 * var(--glass-fill-k, 1)));
   color: #9d4d46;
 }
 
-.timeline-icon--quiz {
-  background: #ebe5f1;
+.page-report .timeline-icon--quiz {
+  background: rgb(235 229 241 / calc(0.62 * var(--glass-fill-k, 1)));
   color: #5e4a72;
 }
 
@@ -711,13 +774,27 @@
   color: var(--muted);
 }
 
-.timeline-empty {
+.page-report .timeline-empty {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 7px;
-  padding: 26px 12px 18px;
+  margin-top: 12px;
+  padding: 24px 12px 20px;
+  border: 1px dashed rgb(255 255 255 / 0.62);
+  border-radius: 16px;
+  background: rgb(255 255 255 / calc(0.2 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4);
   text-align: center;
+}
+
+.page-report .timeline-empty .empty-icon {
+  border: 0.5px solid rgb(255 255 255 / 0.7);
+  background: rgb(255 240 230 / calc(0.66 * var(--glass-fill-k, 1)));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.75),
+    0 10px 22px -18px rgb(233 104 59 / 0.45);
+  color: var(--orange-strong);
 }
 
 .timeline-empty h3 {

@@ -15,6 +15,7 @@ import {
   Settings2,
   type LucideIcon,
 } from 'lucide-react';
+import { Glass, Progress } from 'glisse';
 import { AudioButton } from '../components/AudioButton';
 import { listeningExercises } from '../data/listening';
 import { readingPassages } from '../data/reading';
@@ -58,20 +59,9 @@ export function Overview({ onOpenSettings }: OverviewProps) {
   const targetDays = getDaysUntil(state.targetDate, now);
   const countdown = formatExamDays(targetDays);
   const dailyWord = vocabulary[getDayOfYear(now) % vocabulary.length];
-  const planPercent = Math.round((doneCount / plan.length) * 100);
 
-  const vocabPercent = Math.round(
-    (stats.masteredCount / vocabulary.length) * 100,
-  );
-  const listeningPercent = Math.round(
-    (stats.listeningCompleted / listeningExercises.length) * 100,
-  );
-  const readingPercent = Math.round(
-    (stats.readingCompleted / readingPassages.length) * 100,
-  );
   const outputTotal = writingPrompts.length + translationPrompts.length;
   const outputDone = stats.writingCompleted + stats.translationCompleted;
-  const outputPercent = Math.round((outputDone / outputTotal) * 100);
 
   const nextWord =
     vocabulary.find((word) => state.wordProgress[word.id] !== 'mastered') ?? null;
@@ -150,8 +140,10 @@ export function Overview({ onOpenSettings }: OverviewProps) {
           </div>
         </div>
 
-        <aside
+        <Glass
+          variant="regular"
           className={`countdown-card ${targetDays < 0 ? 'is-past' : ''}`}
+          role="complementary"
           aria-label="目标考试日倒计时"
         >
           <div className="countdown-decor" aria-hidden>
@@ -193,10 +185,14 @@ export function Overview({ onOpenSettings }: OverviewProps) {
               GOING
             </span>
           </div>
-        </aside>
+        </Glass>
       </section>
 
-      <section className="stat-strip" aria-label="学习数据速览">
+      <Glass
+        variant="regular"
+        className="stat-strip"
+        aria-label="学习数据速览"
+      >
         <div className="stat-item">
           <span className="stat-icon stat-icon--orange">
             <Clock3 size={18} aria-hidden />
@@ -245,12 +241,14 @@ export function Overview({ onOpenSettings }: OverviewProps) {
             </span>
           </div>
         </div>
-      </section>
+      </Glass>
 
       <div className="dash-main-grid">
-        <section
+        <Glass
+          variant="regular"
           className="panel plan-card"
           id="today-plan"
+          role="region"
           aria-labelledby="plan-title"
         >
           <div className="panel-head">
@@ -265,16 +263,12 @@ export function Overview({ onOpenSettings }: OverviewProps) {
                 <strong>{doneCount}</strong>
                 <span> / {plan.length} 已完成</span>
               </div>
-              <div
+              <Progress
                 className="progress"
-                role="progressbar"
-                aria-valuemin={0}
-                aria-valuemax={plan.length}
-                aria-valuenow={doneCount}
+                value={doneCount}
+                max={plan.length}
                 aria-label="今日清单完成进度"
-              >
-                <span style={{ width: `${planPercent}%` }} />
-              </div>
+              />
             </div>
           </div>
           <ol className="plan-list">
@@ -316,9 +310,10 @@ export function Overview({ onOpenSettings }: OverviewProps) {
             </span>
             不追求一次做完，只求今天比昨天多懂一点。
           </p>
-        </section>
+        </Glass>
 
-        <section
+        <Glass
+          variant="regular"
           className="daily-word-card"
           aria-labelledby="daily-word-title"
           data-testid="daily-word"
@@ -361,7 +356,7 @@ export function Overview({ onOpenSettings }: OverviewProps) {
               <ArrowUpRight size={15} aria-hidden />
             </a>
           </div>
-        </section>
+        </Glass>
       </div>
 
       <section className="continue-section" aria-labelledby="continue-title">
@@ -384,6 +379,7 @@ export function Overview({ onOpenSettings }: OverviewProps) {
             className="module-card module-card--vocab"
             data-testid="module-vocab"
           >
+            <Glass variant="regular" className="module-card-glass">
             <div className="module-top">
               <span className="module-icon">
                 <Library size={20} aria-hidden />
@@ -410,14 +406,18 @@ export function Overview({ onOpenSettings }: OverviewProps) {
                   {stats.masteredCount} / {vocabulary.length}
                 </strong>
               </div>
-              <div className="progress progress--soft">
-                <span style={{ width: `${vocabPercent}%` }} />
-              </div>
+              <Progress
+                className="progress progress--soft"
+                value={stats.masteredCount}
+                max={vocabulary.length}
+                aria-label="词汇掌握进度"
+              />
             </div>
             <span className="module-cta">
               继续背词
               <ArrowRight size={15} aria-hidden />
             </span>
+            </Glass>
           </a>
 
           <a
@@ -425,6 +425,7 @@ export function Overview({ onOpenSettings }: OverviewProps) {
             className="module-card module-card--listening"
             data-testid="module-listening"
           >
+            <Glass variant="regular" className="module-card-glass">
             <div className="module-top">
               <span className="module-icon">
                 <Headphones size={20} aria-hidden />
@@ -451,14 +452,18 @@ export function Overview({ onOpenSettings }: OverviewProps) {
                   {stats.listeningCompleted} / {listeningExercises.length}
                 </strong>
               </div>
-              <div className="progress progress--soft">
-                <span style={{ width: `${listeningPercent}%` }} />
-              </div>
+              <Progress
+                className="progress progress--soft"
+                value={stats.listeningCompleted}
+                max={listeningExercises.length}
+                aria-label="听力完成进度"
+              />
             </div>
             <span className="module-cta">
               {nextListening ? '去精听' : '回顾练习'}
               <ArrowRight size={15} aria-hidden />
             </span>
+            </Glass>
           </a>
 
           <a
@@ -466,6 +471,7 @@ export function Overview({ onOpenSettings }: OverviewProps) {
             className="module-card module-card--reading"
             data-testid="module-reading"
           >
+            <Glass variant="regular" className="module-card-glass">
             <div className="module-top">
               <span className="module-icon">
                 <BookOpen size={20} aria-hidden />
@@ -492,14 +498,18 @@ export function Overview({ onOpenSettings }: OverviewProps) {
                   {stats.readingCompleted} / {readingPassages.length}
                 </strong>
               </div>
-              <div className="progress progress--soft">
-                <span style={{ width: `${readingPercent}%` }} />
-              </div>
+              <Progress
+                className="progress progress--soft"
+                value={stats.readingCompleted}
+                max={readingPassages.length}
+                aria-label="阅读完成进度"
+              />
             </div>
             <span className="module-cta">
               {nextReading ? '去阅读' : '回顾练习'}
               <ArrowRight size={15} aria-hidden />
             </span>
+            </Glass>
           </a>
 
           <a
@@ -507,6 +517,7 @@ export function Overview({ onOpenSettings }: OverviewProps) {
             className="module-card module-card--output"
             data-testid="module-output"
           >
+            <Glass variant="regular" className="module-card-glass">
             <div className="module-top">
               <span className="module-icon">
                 <PenLine size={20} aria-hidden />
@@ -525,14 +536,18 @@ export function Overview({ onOpenSettings }: OverviewProps) {
                   {outputDone} / {outputTotal}
                 </strong>
               </div>
-              <div className="progress progress--soft">
-                <span style={{ width: `${outputPercent}%` }} />
-              </div>
+              <Progress
+                className="progress progress--soft"
+                value={outputDone}
+                max={outputTotal}
+                aria-label="写译完成进度"
+              />
             </div>
             <span className="module-cta">
               {outputCta}
               <ArrowRight size={15} aria-hidden />
             </span>
+            </Glass>
           </a>
         </div>
       </section>

@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { Glass } from 'glisse';
 import { X } from 'lucide-react';
 
 interface ModalProps {
@@ -76,8 +77,9 @@ export function Modal({
         if (event.target === event.currentTarget) onCloseRef.current();
       }}
     >
-      <div
+      <Glass
         className={`modal-panel modal-panel--${size}`}
+        variant="regular"
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
@@ -101,7 +103,7 @@ export function Modal({
           </button>
         </div>
         <div className="modal-body">{children}</div>
-      </div>
+      </Glass>
     </div>
   );
 }

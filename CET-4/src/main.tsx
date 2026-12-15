@@ -9,6 +9,7 @@ import './styles/dashboard.css';
 import './styles/vocab.css';
 import './styles/study.css';
 import './styles/report.css';
+import './styles/glass.css';
 import App from './App';
 import { StudyProvider } from './state/StudyContext';
 import { ToastProvider } from './state/ToastContext';

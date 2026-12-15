@@ -2052,3 +2052,807 @@
     line-height: 1.95;
   }
 }
+
+/* =========================================================
+   LIQUID GLASS — study surfaces
+   Appended last. glass.css is imported after this sheet, so
+   every rule that overlaps with it is scoped under .lg-glass
+   (or a glass wrapper class) to carry enough specificity to
+   win; layout, spacing and behaviour stay in the rules above.
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   Anchor cards: the link keeps its grid/flex slot, the glass
+   is a child that fills it (same idea as .module-card).
+   --------------------------------------------------------- */
+
+.listening-row,
+.reading-card {
+  display: flex;
+  min-width: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.listening-row:hover,
+.reading-card:hover {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.listening-row::before,
+.reading-card::after {
+  display: none;
+}
+
+.lg-glass.listening-row-glass {
+  --lg-blur: 20px;
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  grid-template-columns: 48px minmax(0, 1fr) 186px;
+  gap: 15px;
+  align-items: center;
+  padding: 18px 21px 17px 23px;
+  overflow: hidden;
+  border-radius: 22px;
+  background-color: rgb(255 255 255 / calc(0.46 * var(--glass-fill-k, 1)));
+  background-image: var(--lg-rim, none);
+  box-shadow:
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.55),
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    0 20px 44px -32px rgb(10 36 28 / 0.4);
+  -webkit-backdrop-filter: blur(var(--lg-blur)) var(--lg-filter, var(--lg-finish));
+  backdrop-filter: blur(var(--lg-blur)) var(--lg-filter, var(--lg-finish));
+  transition: background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+/* The orange/green reading rail moves onto the glass so it stays
+   inside the rounded edge and travels with the hover lift. */
+.lg-glass.listening-row-glass::before {
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  left: 0;
+  z-index: 2;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--orange);
+  content: '';
+  pointer-events: none;
+}
+
+.listening-row.is-done .lg-glass.listening-row-glass {
+  background-color: rgb(243 251 246 / calc(0.5 * var(--glass-fill-k, 1)));
+}
+
+.listening-row.is-done .lg-glass.listening-row-glass::before {
+  background: var(--green);
+}
+
+.listening-row:hover .lg-glass.listening-row-glass {
+  background-color: rgb(255 255 255 / calc(0.58 * var(--glass-fill-k, 1)));
+  box-shadow:
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.7),
+    inset 0 1px 0 rgb(255 255 255 / 0.65),
+    0 26px 48px -30px rgb(10 36 28 / 0.48);
+}
+
+.lg-glass.reading-card-glass {
+  --lg-blur: 20px;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  min-height: inherit;
+  padding: 18px 18px 15px;
+  overflow: hidden;
+  border-radius: 24px;
+  background-color: rgb(255 240 228 / calc(0.5 * var(--glass-fill-k, 1)));
+  background-image: var(--lg-rim, none);
+  box-shadow:
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.55),
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    0 20px 44px -32px rgb(10 36 28 / 0.4);
+  -webkit-backdrop-filter: blur(var(--lg-blur)) var(--lg-filter, var(--lg-finish));
+  backdrop-filter: blur(var(--lg-blur)) var(--lg-filter, var(--lg-finish));
+  transition: background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+/* Soft per-card tints, echoing the Overview module cards. */
+.reading-card--1 .lg-glass.reading-card-glass {
+  background-color: rgb(230 244 233 / calc(0.48 * var(--glass-fill-k, 1)));
+}
+
+.reading-card--2 .lg-glass.reading-card-glass {
+  background-color: rgb(255 246 222 / calc(0.5 * var(--glass-fill-k, 1)));
+}
+
+.reading-card:hover .lg-glass.reading-card-glass {
+  box-shadow:
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.72),
+    inset 0 1px 0 rgb(255 255 255 / 0.65),
+    0 28px 50px -30px rgb(10 36 28 / 0.5);
+}
+
+/* ---------------------------------------------------------
+   Floating pills, tabs and notes that sit on the backdrop
+   --------------------------------------------------------- */
+
+.back-link,
+.timer-pill,
+.best-pill {
+  border: 0.5px solid rgb(255 255 255 / 0.65);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.65),
+    0 10px 22px -18px rgb(15 40 32 / 0.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  backdrop-filter: blur(16px) saturate(1.5);
+}
+
+.back-link {
+  background: rgb(255 255 255 / calc(0.42 * var(--glass-fill-k, 1)));
+  color: var(--ink-3);
+}
+
+.back-link:hover {
+  border-color: rgb(255 255 255 / 0.9);
+  background: rgb(255 255 255 / calc(0.62 * var(--glass-fill-k, 1)));
+  color: var(--ink);
+}
+
+.timer-pill {
+  background: rgb(255 255 255 / calc(0.4 * var(--glass-fill-k, 1)));
+  color: var(--ink-3);
+}
+
+.best-pill {
+  background: rgb(248 234 194 / calc(0.58 * var(--glass-fill-k, 1)));
+  color: #6f5114;
+}
+
+.type-pill {
+  border: 0.5px solid rgb(255 255 255 / 0.2);
+  background: rgb(18 44 36 / 0.82);
+  color: #f8f3e8;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    0 12px 22px -18px rgb(8 28 22 / 0.7);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+}
+
+/* Writing / translation prompt switcher: frosted idle tabs, dark
+   glass for the current prompt. */
+.prompt-tab {
+  border: 0.5px solid rgb(255 255 255 / 0.58);
+  background-color: rgb(255 255 255 / calc(0.4 * var(--glass-fill-k, 1)));
+  background-image: linear-gradient(
+    180deg,
+    rgb(255 255 255 / calc(0.28 * var(--glass-fill-k, 1))),
+    rgb(255 255 255 / calc(0.04 * var(--glass-fill-k, 1)))
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.6),
+    0 12px 24px -22px rgb(15 40 32 / 0.45);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  backdrop-filter: blur(16px) saturate(1.5);
+}
+
+.prompt-tab:hover:not(.is-active) {
+  border-color: rgb(255 255 255 / 0.85);
+  background-color: rgb(255 255 255 / calc(0.58 * var(--glass-fill-k, 1)));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 14px 26px -22px rgb(15 40 32 / 0.42);
+}
+
+.prompt-tab.is-active {
+  border-color: rgb(255 255 255 / 0.22);
+  background-color: rgb(18 44 36 / 0.82);
+  background-image: linear-gradient(
+    180deg,
+    rgb(54 96 82 / 0.5),
+    rgb(15 40 32 / 0.15)
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.06),
+    0 16px 28px -18px rgb(8 28 22 / 0.72);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+}
+
+.speech-note {
+  border: 0.5px solid rgb(255 255 255 / 0.6);
+  background: rgb(252 240 211 / calc(0.55 * var(--glass-fill-k, 1)));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.6),
+    0 12px 26px -24px rgb(120 90 30 / 0.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  color: #74531a;
+}
+
+.listen-player-tip {
+  border: 0.5px solid rgb(255 255 255 / 0.58);
+  background: rgb(255 255 255 / calc(0.4 * var(--glass-fill-k, 1)));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    0 14px 28px -24px rgb(15 40 32 / 0.38);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+}
+
+.listen-tip-label {
+  border: 0.5px solid rgb(255 255 255 / 0.5);
+  background: rgba(233, 104, 59, 0.14);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4);
+}
+
+/* ---------------------------------------------------------
+   Listening — dark glass: method steps and player controls
+   --------------------------------------------------------- */
+
+/* The old dotted-paper gradients set a 19px/18px background-size;
+   the glass rim image (--lg-rim) must span the whole surface. */
+.lg-glass.listen-method,
+.lg-glass.listen-player {
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  isolation: isolate;
+}
+
+/* These two panels carry dense small copy over the bright part of the
+   backdrop; a touch more body keeps the dark glass comfortably legible. */
+.page-listening .lg-glass.listen-method,
+.page-listening .lg-glass.listen-player {
+  --lg-glass: rgb(17 45 37 / calc(0.7 * var(--glass-dark-k, 1)));
+}
+
+/* Glisse reserves ::after for its press light, so the old warm glow
+   moves to ::before, under the content and over the glass fill. */
+.lg-glass.listen-method::after,
+.lg-glass.listen-player::after {
+  display: none;
+}
+
+.lg-glass.listen-method::before,
+.lg-glass.listen-player::before {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(233, 104, 59, 0.34),
+    transparent 66%
+  );
+  content: '';
+  pointer-events: none;
+}
+
+.lg-glass.listen-method::before {
+  right: -70px;
+  bottom: -110px;
+  width: 250px;
+  height: 250px;
+}
+
+.lg-glass.listen-player::before {
+  right: -110px;
+  bottom: -165px;
+  width: 310px;
+  height: 310px;
+  background: radial-gradient(
+    circle,
+    rgba(233, 104, 59, 0.43),
+    transparent 66%
+  );
+}
+
+.lg-glass.listen-method .section-kicker--light {
+  color: #f3b592;
+}
+
+.lg-glass.listen-method .listen-method-head p,
+.lg-glass.listen-method .listen-step p {
+  color: #d2e0d8;
+}
+
+.lg-glass.listen-method .listen-step {
+  padding: 11px 12px;
+  border: 0.5px solid rgb(255 255 255 / 0.14);
+  border-radius: 15px;
+  background: rgb(255 255 255 / calc(0.06 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1);
+}
+
+.lg-glass.listen-player .listen-player-info {
+  color: #d7e4dd;
+}
+
+.lg-glass.listen-player .listen-player-status {
+  color: #e4ede7;
+}
+
+.lg-glass.listen-player .listen-player-type {
+  border-color: rgb(255 255 255 / 0.2);
+  background: rgb(255 255 255 / calc(0.12 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16);
+}
+
+.lg-glass.listen-player .listen-speed {
+  border: 0.5px solid rgb(255 255 255 / 0.18);
+  background: rgb(255 255 255 / calc(0.08 * var(--glass-fill-k, 1)));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    inset 0 1px 3px rgb(0 0 0 / 0.12);
+}
+
+.lg-glass.listen-player .speed-btn {
+  color: #d4e2da;
+}
+
+.lg-glass.listen-player .speed-btn:hover {
+  color: #fff;
+}
+
+.lg-glass.listen-player .speed-btn.is-active {
+  background: rgb(255 255 255 / calc(0.92 * (0.5 + 0.5 * var(--glass-fill-k, 1))));
+  color: var(--ink);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 5px 12px -7px rgb(0 0 0 / 0.55);
+}
+
+.lg-glass.listen-player .play-btn {
+  border: 0.5px solid rgb(255 255 255 / 0.4);
+  background: linear-gradient(145deg, #ff9a6f, #e9683b 58%, #dc5a2d);
+  box-shadow:
+    0 16px 30px -12px rgb(233 104 59 / 0.75),
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    inset 0 -8px 14px -10px rgb(120 40 12 / 0.45);
+}
+
+.lg-glass.listen-player .play-btn:hover {
+  background: linear-gradient(145deg, #ffa982, #f07546 58%, #e26434);
+}
+
+.lg-glass.listen-player .player-ghost-btn {
+  border: 0.5px solid rgb(255 255 255 / 0.24);
+  background: rgb(255 255 255 / calc(0.1 * var(--glass-fill-k, 1)));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    0 8px 18px -14px rgb(0 0 0 / 0.5);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  color: #f4f8f4;
+}
+
+.lg-glass.listen-player .player-ghost-btn:hover {
+  border-color: rgb(255 255 255 / 0.36);
+  background: rgb(255 255 255 / calc(0.2 * var(--glass-fill-k, 1)));
+}
+
+.lg-glass.listen-player .listen-player-foot {
+  border-top-color: rgb(255 255 255 / 0.18);
+  color: #cdded4;
+}
+
+/* ---------------------------------------------------------
+   Transcript — inner rows, speaker chips and replay controls
+   --------------------------------------------------------- */
+
+.lg-glass.listen-transcript .script-line:hover {
+  background: rgb(255 255 255 / calc(0.38 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.55);
+}
+
+.lg-glass.listen-transcript .script-line.is-active {
+  background: rgb(255 255 255 / calc(0.62 * var(--glass-fill-k, 1)));
+  box-shadow:
+    inset 2px 0 0 var(--orange),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.7),
+    inset 0 1px 0 rgb(255 255 255 / 0.6);
+}
+
+.lg-glass.listen-transcript .speaker-badge {
+  border: 0.5px solid rgb(255 255 255 / 0.55);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55);
+}
+
+.lg-glass.listen-transcript .speaker-badge--narrator {
+  background: rgb(255 255 255 / calc(0.58 * var(--glass-fill-k, 1)));
+  color: #6d5a42;
+}
+
+.lg-glass.listen-transcript .speaker-badge--man {
+  background: rgb(214 232 240 / calc(0.62 * var(--glass-fill-k, 1)));
+  color: #365a70;
+}
+
+.lg-glass.listen-transcript .speaker-badge--woman {
+  background: rgb(250 223 207 / calc(0.68 * var(--glass-fill-k, 1)));
+  color: #9c4322;
+}
+
+.lg-glass.listen-transcript .script-play {
+  border: 0.5px solid rgb(255 255 255 / 0.7);
+  background: rgb(255 255 255 / calc(0.48 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.65);
+  color: var(--ink-3);
+}
+
+.lg-glass.listen-transcript .script-play:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    0 8px 16px -10px rgb(8 28 22 / 0.6);
+  color: #fff;
+}
+
+/* ---------------------------------------------------------
+   Question list (shared by Listening and Reading)
+   --------------------------------------------------------- */
+
+.lg-glass .question-card {
+  border: 0.5px solid rgb(255 255 255 / 0.55);
+  background-color: rgb(255 255 255 / calc(0.36 * var(--glass-fill-k, 1)));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    0 10px 24px -26px rgb(10 36 28 / 0.35);
+}
+
+.lg-glass .question-card.is-correct {
+  border-color: rgb(61 122 88 / 0.4);
+  background-color: rgb(210 237 220 / calc(0.46 * var(--glass-fill-k, 1)));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    0 10px 24px -26px rgb(30 80 55 / 0.4);
+}
+
+.lg-glass .question-card.is-wrong {
+  border-color: rgb(182 74 59 / 0.36);
+  background-color: rgb(250 230 224 / calc(0.44 * var(--glass-fill-k, 1)));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    0 10px 24px -26px rgb(100 40 28 / 0.35);
+}
+
+.lg-glass .option-btn {
+  border: 0.5px solid rgb(255 255 255 / 0.6);
+  background-color: rgb(255 255 255 / calc(0.4 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
+  color: var(--text);
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.lg-glass .option-btn:hover:not(:disabled):not(.is-selected) {
+  border-color: rgb(255 255 255 / 0.9);
+  background-color: rgb(255 255 255 / calc(0.62 * var(--glass-fill-k, 1)));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 8px 16px -16px rgb(10 36 28 / 0.45);
+}
+
+.lg-glass .option-btn .option-letter {
+  border: 0.5px solid rgb(255 255 255 / 0.6);
+  background-color: rgb(255 255 255 / calc(0.5 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6);
+  color: var(--ink-3);
+}
+
+.lg-glass .option-btn.is-selected {
+  border-color: rgb(23 54 44 / 0.72);
+  background-color: rgb(255 255 255 / calc(0.84 * (0.5 + 0.5 * var(--glass-fill-k, 1))));
+  box-shadow:
+    inset 0 0 0 1px rgb(23 54 44 / 0.72),
+    inset 0 1px 0 rgb(255 255 255 / 0.85),
+    0 10px 18px -16px rgb(8 28 22 / 0.5);
+}
+
+.lg-glass .option-btn.is-selected .option-letter {
+  border-color: transparent;
+  background-color: var(--ink);
+  box-shadow: none;
+  color: var(--cream);
+}
+
+.lg-glass .option-btn.is-answer {
+  border-color: rgb(61 122 88 / 0.55);
+  background-color: rgb(205 234 216 / calc(0.6 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55);
+}
+
+.lg-glass .option-btn.is-answer .option-letter {
+  border-color: transparent;
+  background-color: var(--success);
+  box-shadow: 0 4px 10px -6px rgb(61 122 88 / 0.6);
+  color: #fff;
+}
+
+.lg-glass .option-btn.is-wrong {
+  border-color: rgb(182 74 59 / 0.55);
+  background-color: rgb(247 219 211 / calc(0.6 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
+}
+
+.lg-glass .option-btn.is-wrong .option-letter {
+  border-color: transparent;
+  background-color: var(--red);
+  box-shadow: 0 4px 10px -6px rgb(150 50 36 / 0.55);
+  color: #fff;
+}
+
+.lg-glass .question-explanation {
+  border: 0.5px dashed rgb(255 255 255 / 0.72);
+  background-color: rgb(255 255 255 / calc(0.36 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45);
+  color: #364b40;
+}
+
+.lg-glass .explanation-tag.is-ok {
+  background: rgb(199 230 211 / calc(0.7 * var(--glass-fill-k, 1)));
+  color: #2a5a3d;
+}
+
+.lg-glass .explanation-tag.is-bad {
+  background: rgb(246 215 207 / calc(0.7 * var(--glass-fill-k, 1)));
+  color: #93402f;
+}
+
+.lg-glass .result-banner {
+  border: 0.5px solid rgb(255 255 255 / 0.6);
+  background-color: rgb(208 235 219 / calc(0.5 * var(--glass-fill-k, 1)));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    0 12px 26px -24px rgb(30 80 55 / 0.45);
+}
+
+.lg-glass .result-banner.is-good {
+  border-color: rgb(255 255 255 / 0.6);
+  background-color: rgb(212 237 222 / calc(0.46 * var(--glass-fill-k, 1)));
+}
+
+.lg-glass .result-banner.is-perfect {
+  border-color: rgb(255 255 255 / 0.62);
+  background-color: rgb(249 231 188 / calc(0.58 * var(--glass-fill-k, 1)));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.65),
+    0 12px 26px -24px rgb(120 88 28 / 0.4);
+}
+
+.lg-glass .result-banner-icon {
+  border: 0.5px solid rgb(255 255 255 / 0.75);
+  background: rgb(255 255 255 / calc(0.58 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7);
+}
+
+.lg-glass .result-banner.is-perfect .result-banner-icon {
+  border-color: rgb(255 255 255 / 0.75);
+  color: var(--gold-strong);
+}
+
+.lg-glass .result-banner p {
+  color: #40564b;
+}
+
+.lg-glass .submit-bar {
+  border-top-color: rgb(255 255 255 / 0.5);
+}
+
+/* Shared chips that live on glass */
+.lg-glass .tag {
+  border: 0.5px solid rgb(255 255 255 / 0.58);
+  background-color: rgb(255 255 255 / calc(0.5 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55);
+}
+
+/* Practice header tags sit on the backdrop, not inside a panel. */
+.listen-head-tags .tag {
+  border: 0.5px solid rgb(255 255 255 / 0.58);
+  background-color: rgb(255 255 255 / calc(0.5 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55);
+}
+
+.lg-glass .listen-type {
+  border: 0.5px solid rgb(255 255 255 / 0.55);
+  background: rgba(233, 104, 59, 0.13);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45);
+  color: var(--orange-strong);
+}
+
+.lg-glass .done-badge {
+  border: 0.5px solid rgb(255 255 255 / 0.58);
+  background: rgb(202 231 213 / calc(0.62 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55);
+  color: #2f6144;
+}
+
+/* ---------------------------------------------------------
+   Reading — list cards, tips and the paper sheet
+   --------------------------------------------------------- */
+
+/* The old sheet pinned the question panel to `position: static`; the
+   glass needs a positioned box so its rim and light anchor to it. */
+.lg-glass.read-question-panel {
+  position: relative;
+}
+
+.lg-glass.reading-card-glass .reading-card-keywords span {
+  border: 0.5px solid rgb(255 255 255 / 0.55);
+  background: rgb(255 255 255 / calc(0.42 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
+  color: var(--ink-3);
+}
+
+.lg-glass.reading-card-glass .reading-card-meta {
+  border-top-color: rgb(255 255 255 / 0.5);
+}
+
+.lg-glass.reading-card-glass .best-score {
+  border: 0.5px solid rgb(255 255 255 / 0.55);
+  background: rgb(202 231 213 / calc(0.6 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
+  color: #2f6144;
+}
+
+.lg-glass.reading-card-glass .reading-index {
+  color: rgb(23 54 44 / 0.42);
+}
+
+.lg-glass.reading-tips .reading-tip-icon {
+  border: 0.5px solid rgb(255 255 255 / 0.7);
+  background: rgb(255 255 255 / calc(0.5 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.65);
+  color: var(--ink-3);
+}
+
+.lg-glass .read-keywords {
+  padding: 11px 13px;
+  border: 0.5px solid rgb(255 255 255 / 0.58);
+  border-radius: 15px;
+  background-color: rgb(255 255 255 / calc(0.32 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
+}
+
+.lg-glass .read-keywords summary {
+  color: var(--ink);
+}
+
+.lg-glass .read-keywords summary small {
+  color: var(--muted);
+}
+
+.lg-glass .keyword-item {
+  border: 0.5px solid rgb(255 255 255 / 0.55);
+  background: rgb(255 255 255 / calc(0.42 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
+}
+
+/* ---------------------------------------------------------
+   Writing & Translation — prompt sheet, editor and samples
+   --------------------------------------------------------- */
+
+/* Long reading surfaces keep a touch more body behind the text. */
+.lg-glass.write-prompt-card {
+  --lg-glass: rgb(255 255 255 / calc(0.56 * var(--glass-fill-k, 1)));
+}
+
+.lg-glass.sample-card {
+  --lg-glass: rgb(255 251 242 / calc(0.56 * var(--glass-fill-k, 1)));
+}
+
+.lg-glass.sample-card--reference {
+  --lg-glass: rgb(245 250 255 / calc(0.56 * var(--glass-fill-k, 1)));
+}
+
+.lg-glass.write-prompt-card .write-direction,
+.lg-glass.write-prompt-card .trans-source p {
+  border: 0.5px solid rgb(255 255 255 / 0.6);
+  background-color: rgb(255 255 255 / calc(0.38 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55);
+}
+
+.lg-glass.write-prompt-card .write-outline li::before {
+  border: 0.5px solid rgb(255 255 255 / 0.6);
+  background: rgb(255 255 255 / calc(0.5 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55);
+  color: var(--ink-3);
+}
+
+.lg-glass .write-expressions {
+  padding: 11px 13px;
+  border: 0.5px solid rgb(255 255 255 / 0.58);
+  border-radius: 15px;
+  background-color: rgb(255 255 255 / calc(0.32 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
+}
+
+.lg-glass.write-prompt-card .trans-tips {
+  border-top-color: rgb(255 255 255 / 0.5);
+}
+
+.lg-glass.write-editor-card:focus-within {
+  box-shadow:
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.65),
+    0 0 0 3px rgb(233 104 59 / 0.12),
+    0 22px 48px -34px rgb(10 36 28 / 0.42);
+}
+
+.lg-glass .write-editor-foot {
+  border-top-color: rgb(255 255 255 / 0.5);
+}
+
+.lg-glass .write-textarea::placeholder {
+  color: #56665b;
+}
+
+.lg-glass .word-count {
+  border: 0.5px solid rgb(255 255 255 / 0.6);
+  background-color: rgb(255 255 255 / calc(0.42 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55);
+  color: var(--muted);
+}
+
+.lg-glass .word-count.is-good {
+  border-color: rgb(255 255 255 / 0.62);
+  background-color: rgb(203 232 214 / calc(0.66 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55);
+}
+
+.lg-glass .word-count.is-ok {
+  border-color: rgb(255 255 255 / 0.62);
+  background-color: rgb(247 232 188 / calc(0.7 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55);
+}
+
+.lg-glass .done-banner {
+  border: 0.5px solid rgb(255 255 255 / 0.6);
+  background-color: rgb(204 233 216 / calc(0.56 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55);
+  color: #2e5f42;
+}
+
+.lg-glass .sample-notes {
+  border-top-color: rgb(255 255 255 / 0.5);
+}
+
+.lg-glass .sample-wordcount {
+  border: 0.5px solid rgb(255 255 255 / 0.6);
+  background: rgb(255 255 255 / calc(0.46 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55);
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------
+   Responsive — mirror the original breakpoints onto the inner
+   glass of the two anchor-card lists.
+   --------------------------------------------------------- */
+
+@media (max-width: 960px) {
+  .lg-glass.listening-row-glass {
+    grid-template-columns: 38px minmax(0, 1fr);
+    padding: 16px 17px 14px 19px;
+  }
+}
+
+@media (max-width: 560px) {
+  .lg-glass.listening-row-glass {
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 9px;
+    padding: 14px 13px 12px 15px;
+  }
+
+  .lg-glass.listening-row-glass::before {
+    top: 18px;
+    bottom: 18px;
+  }
+}

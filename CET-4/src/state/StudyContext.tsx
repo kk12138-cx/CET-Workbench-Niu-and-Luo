@@ -29,6 +29,7 @@ import type {
 import {
   createDemoState,
   createEmptyState,
+  isGlassLevel,
   loadState,
   saveState,
   type StudySettings,
@@ -405,6 +406,10 @@ export function StudyProvider({ children }: { children: ReactNode }) {
         typeof patch.dailyWordGoal === 'number' && patch.dailyWordGoal > 0
           ? patch.dailyWordGoal
           : previous.dailyWordGoal,
+      glassLevel:
+        patch.glassLevel !== undefined && isGlassLevel(patch.glassLevel)
+          ? patch.glassLevel
+          : previous.glassLevel,
     }));
   }, []);
 
@@ -414,6 +419,7 @@ export function StudyProvider({ children }: { children: ReactNode }) {
         name: previous.name,
         targetDate: previous.targetDate,
         dailyWordGoal: previous.dailyWordGoal,
+        glassLevel: previous.glassLevel,
       };
       return mode === 'demo'
         ? createDemoState(settings, new Date())

@@ -137,12 +137,15 @@ export interface ActivityEntry {
   dedupeKey?: string;
 }
 
+export type GlassLevel = 'ultra' | 'clear' | 'standard' | 'dense';
+
 export interface StudyState {
   version: 1;
   isDemo: boolean;
   name: string;
   targetDate: string;
   dailyWordGoal: number;
+  glassLevel: GlassLevel;
   wordProgress: Record<string, WordStatus>;
   readingResults: Record<string, ExerciseResult>;
   listeningResults: Record<string, ExerciseResult>;

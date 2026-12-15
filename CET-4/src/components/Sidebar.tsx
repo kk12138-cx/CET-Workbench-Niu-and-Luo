@@ -11,6 +11,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
+import { Glass, Progress } from 'glisse';
 import { useStudy } from '../state/StudyContext';
 import type { PageKey } from '../types';
 
@@ -50,7 +51,6 @@ const NAV_GROUPS: {
 export function Sidebar({ page, open, onClose, onOpenSettings }: SidebarProps) {
   const { state, dailyVocabCount } = useStudy();
   const goal = state.dailyWordGoal;
-  const progress = Math.min(100, Math.round((dailyVocabCount / goal) * 100));
   const goalDone = dailyVocabCount >= goal;
 
   return (
@@ -59,6 +59,7 @@ export function Sidebar({ page, open, onClose, onOpenSettings }: SidebarProps) {
       aria-label="主导航"
       data-testid="sidebar"
     >
+      <Glass variant="regular" className="sidebar-glass">
       <div className="side-head">
         <a
           className="brand"
@@ -136,16 +137,12 @@ export function Sidebar({ page, open, onClose, onOpenSettings }: SidebarProps) {
               <small> / {goal}</small>
             </span>
           </div>
-          <div
+          <Progress
             className="side-goal-bar"
-            role="progressbar"
-            aria-valuemin={0}
-            aria-valuemax={goal}
-            aria-valuenow={Math.min(dailyVocabCount, goal)}
+            value={Math.min(dailyVocabCount, goal)}
+            max={goal}
             aria-label="今日词汇目标进度"
-          >
-            <span style={{ width: `${progress}%` }} />
-          </div>
+          />
           <p className="side-goal-note">
             {goalDone
               ? '今日词汇目标已完成，去自测巩固一下吧。'
@@ -169,6 +166,7 @@ export function Sidebar({ page, open, onClose, onOpenSettings }: SidebarProps) {
           <small>v1.0</small>
         </button>
       </div>
+      </Glass>
     </aside>
   );
 }

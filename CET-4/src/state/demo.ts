@@ -12,6 +12,7 @@ import type {
   ActivityEntry,
   ChoiceQuestion,
   ExerciseResult,
+  GlassLevel,
   ModuleKey,
   StudyState,
   WordStatus,
@@ -20,11 +21,47 @@ import type {
 export const STORAGE_KEY = 'cet4-morning-desk-v1';
 export const DEFAULT_NAME = 'Niu & Luo';
 export const WORD_GOAL_OPTIONS = [10, 20, 30, 40];
+export const GLASS_LEVEL_OPTIONS: {
+  value: GlassLevel;
+  label: string;
+  hint: string;
+}[] = [
+  {
+    value: 'ultra',
+    label: '全透',
+    hint: '几乎去掉玻璃的染色，只留磨砂、折射与边缘光',
+  },
+  {
+    value: 'clear',
+    label: '清透',
+    hint: '一层轻薄的玻璃染色，背景清晰可见',
+  },
+  {
+    value: 'standard',
+    label: '标准',
+    hint: '最初的液态玻璃平衡：可读性与通透感兼顾',
+  },
+  {
+    value: 'dense',
+    label: '浓郁',
+    hint: '更白、更厚重的玻璃，内容与背景隔得更开',
+  },
+];
+
+export function isGlassLevel(value: unknown): value is GlassLevel {
+  return (
+    value === 'ultra' ||
+    value === 'clear' ||
+    value === 'standard' ||
+    value === 'dense'
+  );
+}
 
 export interface StudySettings {
   name: string;
   targetDate: string;
   dailyWordGoal: number;
+  glassLevel: GlassLevel;
 }
 
 export function getDefaultSettings(now: Date = new Date()): StudySettings {
@@ -32,6 +69,7 @@ export function getDefaultSettings(now: Date = new Date()): StudySettings {
     name: DEFAULT_NAME,
     targetDate: getDefaultTargetDate(now),
     dailyWordGoal: 20,
+    glassLevel: 'ultra',
   };
 }
 
@@ -46,6 +84,7 @@ export function createEmptyState(
     name: settings.name?.trim() || defaults.name,
     targetDate: settings.targetDate || defaults.targetDate,
     dailyWordGoal: settings.dailyWordGoal || defaults.dailyWordGoal,
+    glassLevel: settings.glassLevel ?? defaults.glassLevel,
     wordProgress: {},
     readingResults: {},
     listeningResults: {},
@@ -336,6 +375,7 @@ export function normalizeState(raw: Partial<StudyState>): StudyState {
       typeof raw.name === 'string' && raw.name.trim() ? raw.name.trim() : base.name,
     targetDate: isValidDateKey(raw.targetDate) ? raw.targetDate : base.targetDate,
     dailyWordGoal,
+    glassLevel: isGlassLevel(raw.glassLevel) ? raw.glassLevel : base.glassLevel,
     wordProgress:
       raw.wordProgress && typeof raw.wordProgress === 'object' ? raw.wordProgress : {},
     readingResults:

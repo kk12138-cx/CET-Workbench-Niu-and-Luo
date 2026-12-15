@@ -7,6 +7,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { Glass } from 'glisse';
 import { AlertCircle, CheckCircle2, Info, X } from 'lucide-react';
 
 type ToastTone = 'success' | 'info' | 'error';
@@ -60,8 +61,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       <div className="toast-region" aria-live="polite" aria-atomic="true">
         {toast && (
-          <div
+          <Glass
             key={toast.id}
+            variant="regular"
             className={`toast toast--${toast.tone}`}
             role={toast.tone === 'error' ? 'alert' : 'status'}
           >
@@ -77,7 +79,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             >
               <X size={14} aria-hidden />
             </button>
-          </div>
+          </Glass>
         )}
       </div>
     </ToastContext.Provider>

@@ -10,6 +10,7 @@ import {
   X,
   XCircle,
 } from 'lucide-react';
+import { Progress } from 'glisse';
 import { buildVocabQuiz, type VocabQuizQuestion } from '../lib/quiz';
 import { TAG_CLASS } from '../lib/labels';
 import { useStudy } from '../state/StudyContext';
@@ -203,7 +204,6 @@ export function QuizPanel({ words, onExit }: QuizPanelProps) {
   }
 
   const isCorrect = selected === question.answer;
-  const progress = Math.round(((current + 1) / questions.length) * 100);
 
   return (
     <div className="quiz-playing">
@@ -216,16 +216,12 @@ export function QuizPanel({ words, onExit }: QuizPanelProps) {
           第 <strong>{current + 1}</strong> / {questions.length} 题
         </span>
       </div>
-      <div
+      <Progress
         className="progress quiz-progress"
-        role="progressbar"
-        aria-valuemin={0}
-        aria-valuemax={questions.length}
-        aria-valuenow={current + 1}
+        value={current + 1}
+        max={questions.length}
         aria-label="自测进度"
-      >
-        <span style={{ width: `${progress}%` }} />
-      </div>
+      />
       <article className="quiz-card">
         <div className="quiz-card-top">
           <span className="panel-kicker">QUICK CHECK</span>

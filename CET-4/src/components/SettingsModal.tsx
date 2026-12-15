@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import {
   CalendarDays,
+  Droplets,
   RotateCcw,
   ShieldCheck,
   Sparkles,
@@ -9,9 +10,10 @@ import {
   UserRound,
 } from 'lucide-react';
 import { Modal } from './Modal';
-import { WORD_GOAL_OPTIONS } from '../state/demo';
+import { GLASS_LEVEL_OPTIONS, WORD_GOAL_OPTIONS } from '../state/demo';
 import { useStudy } from '../state/StudyContext';
 import { useToast } from '../state/ToastContext';
+import type { GlassLevel } from '../types';
 
 interface SettingsModalProps {
   open: boolean;
@@ -26,6 +28,7 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
   const [name, setName] = useState(state.name);
   const [targetDate, setTargetDate] = useState(state.targetDate);
   const [dailyWordGoal, setDailyWordGoal] = useState(state.dailyWordGoal);
+  const [glassLevel, setGlassLevel] = useState<GlassLevel>(state.glassLevel);
   const [pending, setPending] = useState<PendingAction>(null);
   const [error, setError] = useState('');
 
@@ -34,9 +37,31 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
     setName(state.name);
     setTargetDate(state.targetDate);
     setDailyWordGoal(state.dailyWordGoal);
+    setGlassLevel(state.glassLevel);
     setPending(null);
     setError('');
-  }, [open, state.name, state.targetDate, state.dailyWordGoal]);
+  }, [
+    open,
+    state.name,
+    state.targetDate,
+    state.dailyWordGoal,
+    state.glassLevel,
+  ]);
+
+  // Preview a level the moment it's picked; closing without saving restores
+  // the saved one (or the new one, once the form has been saved).
+  useEffect(() => {
+    if (!open) return;
+    const root = document.documentElement;
+    root.dataset.glass = glassLevel;
+    return () => {
+      root.dataset.glass = state.glassLevel;
+    };
+  }, [open, glassLevel, state.glassLevel]);
+
+  const activeGlassLevel =
+    GLASS_LEVEL_OPTIONS.find((option) => option.value === glassLevel) ??
+    GLASS_LEVEL_OPTIONS[0];
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -53,6 +78,7 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
       name: cleanName,
       targetDate,
       dailyWordGoal,
+      glassLevel,
     });
     notify('学习设置已保存。');
     onClose();
@@ -140,6 +166,37 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
           </div>
           <span className="field-hint">
             目标会同步到今日清单和侧边栏的词汇进度。
+          </span>
+        </div>
+
+        <div className="field">
+          <span className="field-label" id="glass-level-label">
+            <Droplets size={15} aria-hidden />
+            玻璃通透度
+          </span>
+          <div
+            className="segmented"
+            role="group"
+            aria-labelledby="glass-level-label"
+            data-testid="glass-level"
+          >
+            {GLASS_LEVEL_OPTIONS.map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                className={`segmented-btn ${
+                  glassLevel === option.value ? 'is-active' : ''
+                }`}
+                aria-pressed={glassLevel === option.value}
+                onClick={() => setGlassLevel(option.value)}
+                data-testid={`glass-level-${option.value}`}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+          <span className="field-hint">
+            {activeGlassLevel?.hint}。点选即时预览，保存后记住选择。
           </span>
         </div>
 

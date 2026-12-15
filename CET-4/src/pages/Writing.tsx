@@ -1,4 +1,5 @@
 import { useEffect, useState, type ChangeEvent } from 'react';
+import { Glass } from 'glisse';
 import {
   BookOpen,
   Check,
@@ -136,7 +137,12 @@ function WritingWorkspace({ prompt }: { prompt: WritingPrompt }) {
       </div>
 
       <div className="write-layout">
-        <aside className="write-prompt-card" aria-label="写作题目与提示">
+        <Glass
+          variant="regular"
+          className="write-prompt-card"
+          role="complementary"
+          aria-label="写作题目与提示"
+        >
           <div className="write-prompt-head">
             <span className="panel-kicker">
               WRITING TASK 0{promptIndex + 1}
@@ -189,10 +195,10 @@ function WritingWorkspace({ prompt }: { prompt: WritingPrompt }) {
             <Lightbulb size={15} aria-hidden />
             先花三分钟列提纲，再动笔。开头亮明观点，中间分两点展开，结尾回扣主题。
           </p>
-        </aside>
+        </Glass>
 
         <section className="write-workspace" aria-label="写作草稿区">
-          <div className="write-editor-card">
+          <Glass variant="regular" className="write-editor-card">
             <div className="write-editor-head">
               <div>
                 <span className="panel-kicker">YOUR DRAFT</span>
@@ -272,11 +278,13 @@ function WritingWorkspace({ prompt }: { prompt: WritingPrompt }) {
                 </button>
               </div>
             </div>
-          </div>
+          </Glass>
 
           {showSample && (
-            <section
+            <Glass
+              variant="regular"
               className="sample-card"
+              role="region"
               aria-labelledby="sample-essay-title"
               data-testid="sample-essay"
             >
@@ -303,7 +311,7 @@ function WritingWorkspace({ prompt }: { prompt: WritingPrompt }) {
               <p className="sample-foot">
                 范文仅供结构与表达参考，考试时请写出自己的观点与细节，不要整篇套用。
               </p>
-            </section>
+            </Glass>
           )}
         </section>
       </div>

@@ -1,10 +1,20 @@
-# 晨读 · CET-4 学习工作台（v1.0）
+# 晨读 · CET-4 学习工作台（v1.0 · 液态玻璃预览）
 
 > 把每一次背词、精听和作答，都变成看得见的积累。
 
 「晨读」是 **CET-Workbench-Niu-and-Luo** 的第一版 Web 端四级学习工作台。它没有后端，打开浏览器就能用：80 个四级词汇、3 篇精听、3 篇阅读、3 题写作、3 题翻译，加上一套会随学习自动更新的总览与学习报告。所有进度保存在本机浏览器里，示例进度可一键清空。
 
 ![总览页](tests/screenshots/overview-desktop.png)
+
+## 🧊 液态玻璃界面（预览）
+
+这一版界面整体换成了 [Glisse](https://github.com/0kzh/glisse) 的 Liquid Glass 材质：固定的晨光色背景上，侧边栏、顶栏、卡片、弹窗、Toast 和主要面板都是会磨砂、折射并带边缘高光的玻璃；侧边栏、倒计时、听力播放器和报告中的深色卡使用深色玻璃，词汇闪卡、题目、按钮、输入框等内部元素以半透明玻璃层叠在面板上。今日清单、词汇/自测/技能/目标进度等进度条换成了 Glisse 的 `Progress` 组件。
+
+- 使用库：`glisse@1.0.2`（MIT）。界面由 `Glass` / `Progress` 组件与 `src/styles/glass.css` 主题层组成。
+- **四档通透度**：默认「全透」，几乎去掉玻璃染色，只留磨砂、折射与边缘光；可在「学习设置 → 玻璃通透度」切换 **全透 / 清透 / 标准 / 浓郁**，点选即时预览、保存后记住，清空学习进度时也会保留。设置通过 `data-glass` 与 `--glass-fill-k` / `--glass-dark-k` 实时作用于整页玻璃。
+- 浏览器：Chromium（Edge / Chrome）会折射实时页面；Safari / Firefox 保留磨砂与边缘高光（这是 Glisse 在未标记 backdrop 时的行为）。
+- `prefers-reduced-motion` 下背景色块不漂移；页面固定为浅色主题，与应用原来的墨绿、晨光橙配色保持一致。
+- 离线版已同步重新构建，包含全部玻璃样式。
 
 ## ⚡ 离线双击版（本机日常使用，推荐）
 
@@ -14,7 +24,7 @@
 CET-4/离线版/index.html
 ```
 
-这个文件把页面、脚本、样式和字体全部内联在一起（约 0.84 MB），不需要 Node、不需要联网、不需要启动任何服务；用 Microsoft Edge 或 Chrome 打开即可。已在无头 Edge 中以 `file://` 实测：**19 / 19 项通过、0 外网请求、0 控制台错误**，包含路由、字体、闪卡、进度持久化、导出 JSON 与语音播放。
+这个文件把页面、脚本、样式和字体全部内联在一起（约 1.05 MB），不需要 Node、不需要联网、不需要启动任何服务；用 Microsoft Edge 或 Chrome 打开即可。已在无头 Edge 中以 `file://` 实测：**19 / 19 项通过、0 外网请求、0 控制台错误**，包含路由、字体、闪卡、进度持久化、导出 JSON 与语音播放。
 
 - ⚠️ 请点 **`离线版/index.html`**，不要点项目根目录的 `CET-4/index.html`：根目录那个是 Vite 开发入口，直接双击会加载不到 TS/JSX 模块，必须配合 `npm run dev`。
 - 学习记录仍保存在当前浏览器的 `localStorage` 中，`file://` 下**按文件位置区分**：请固定这个文件夹的位置，不要随意移动或重命名；换浏览器/清站点数据会读不到旧进度，可先在「学习报告 → 导出记录」备份 JSON。
@@ -70,12 +80,13 @@ node scripts/quiz-check.mjs  # 自测近义干扰模拟（4,000 套，检查选�
 
 ## 🎨 设计说明
 
-**「晨读」= 纸张、墨绿与晨光。** 不是常见的紫色渐变 SaaS 仪表盘，而是一张安静的书桌：
+**「晨读」= 液态玻璃里的晨光书桌。** 保留纸张感的字号与墨绿、晨光橙配色，并把它放进一层真正会折射的玻璃里：
 
-- **纸感底色**：`#F4EFE3` 暖纸色 + 细点纹理，配深墨绿 `#17362C` 侧边栏和陶土橙 `#E9683B` 强调色；卡片是微暖的米白纸片，阴影克制。
+- **玻璃材质**：整页固定一层晨光色背景（桃橙、淡紫、薄荷与天蓝色块缓慢漂移），侧边栏、顶栏、卡片、弹窗与主要面板由 [Glisse](https://github.com/0kzh/glisse) 的 `Glass` 材质构成，会磨砂、折射背景并带一圈受光边缘；侧边栏、倒计时、听力播放器和深色报告卡使用深色玻璃，保留原来的墨绿身份与浅色文字。
 - **字体搭配**：英文标题/单词/数字使用可变衬线 **Fraunces**（自带编辑感与一点复古），界面中文使用 **Manrope + 微软雅黑** 系统字体，全部字体随构建本地打包，不依赖外网。
-- **编辑式排版**：大号问候、斜体英文点题、超大的倒计时数字、衬线大词、手写感引号与印章、每日一词的暖色纸片。
-- **细节**：3D 闪卡翻面（背面深绿、只让当前面可点击/可聚焦）、听力播放器波形与逐句高亮、阅读首字下沉、写作衬线稿纸、报告里的手绘感柱状图与徽章。
+- **编辑式排版**：大号问候、斜体英文点题、超大的倒计时数字、衬线大词、手写感引号与印章、每日一词的暖色玻璃卡片。
+- **配色与层次**：`--lg-*` 主题变量覆盖玻璃填色、强调色、边缘高光与背景模糊；内部列表、题目、选项、标签等用半透明玻璃层叠，不额外嵌套玻璃面板。通透度有四档，默认「全透」，可在学习设置里调整。
+- **细节**：3D 闪卡翻面（背面深绿、只让当前面可点击/可聚焦）、听力播放器波形与逐句高亮、阅读首字下沉、写作衬线稿纸、报告里的手绘感柱状图与徽章、玻璃 Toast 提示。
 - **响应式**：1120px 以下侧边栏收为抽屉，1000px 以下总览改为单列，900px 以下卡片单列 / 表格改卡片式行，360px 起仍保持完整操作。
 - **无障碍与细节**：跳转链接、语义化导航/按钮、可见键盘焦点、弹窗焦点循环与 Esc 关闭、`aria-*` 状态、`prefers-reduced-motion` 降级、Toast 无障碍播报。正文与辅助文字对比度按 WCAG AA 目标调整。
 - **离线单文件**：`scripts/build-standalone.mjs` 用 Vite 以 IIFE 方式打包，把 JS、CSS、12 个字体子集和 favicon 全部内联进一个 `离线版/index.html`；脚本移到 `<body>` 末尾确保 `file://` 下 `#root` 已存在，且页面不产生任何网络请求。
@@ -85,8 +96,9 @@ node scripts/quiz-check.mjs  # 自测近义干扰模拟（4,000 套，检查选�
 ## 🧱 技术栈
 
 - **React 19** + **TypeScript 5.9** + **Vite 8**
-- **lucide-react** 图标；`@fontsource-variable/fraunces`、`@fontsource-variable/manrope` 本地字体
-- 纯 CSS 设计系统（`src/styles/` 下按 base / shell / dashboard / vocab / study / report 分层），没有 UI 框架与运行时 CSS 依赖
+- **glisse 1.0.2** Liquid Glass 材质组件（`Glass`、`Progress`）；**lucide-react** 图标
+- `@fontsource-variable/fraunces`、`@fontsource-variable/manrope` 本地字体
+- 原设计系统（`src/styles/` 下按 base / shell / dashboard / vocab / study / report 分层）+ `glass.css` 玻璃主题层；没有 Tailwind 或 CSS-in-JS
 - 状态：自建 `StudyContext`（React Context + `useState`），`localStorage` 持久化（key：`cet4-morning-desk-v1`）
 - 语音：浏览器原生 `speechSynthesis`，逐句 `SpeechSynthesisUtterance` 队列，自动选择英文男女声与旁白；不可用时自动展开原文兜底
 - 路由：轻量 hash 路由（`#/overview`、`#/vocabulary`、`#/reading/r1` 等），刷新/分享可直达
@@ -98,16 +110,16 @@ node scripts/quiz-check.mjs  # 自测近义干扰模拟（4,000 套，检查选�
 CET-4/
 ├─ public/favicon.svg
 ├─ 离线版/
-│  ├─ index.html            # 离线单文件应用（双击即用，约 0.84 MB）
+│  ├─ index.html            # 离线单文件应用（双击即用，约 1.05 MB）
 │  └─ 使用说明.txt
 ├─ scripts/                 # 截图、冒烟、离线构建与验收脚本（开发辅助）
 ├─ src/
-│  ├─ components/           # Sidebar / Topbar / Modal / QuestionList / QuizPanel / WeeklyChart / AudioButton 等
+│  ├─ components/           # Sidebar / Topbar / Modal / QuestionList / QuizPanel / WeeklyChart / AudioButton / LiquidBackground 等
 │  ├─ data/                 # 原创学习内容：vocabulary / reading / listening / writing
 │  ├─ lib/                  # 日期、文本/词数、语音合成、自测出题、标签
 │  ├─ pages/                # Overview / Vocabulary / Listening / Reading / Writing / Translation / Report
 │  ├─ state/                # StudyContext（学习状态与派生统计）、demo 数据、Toast
-│  ├─ styles/               # 设计系统与页面样式
+│  ├─ styles/               # 设计系统与页面样式；glass.css 为 Glisse 液态玻璃主题层
 │  ├─ App.tsx               # 壳层、hash 路由、设置弹窗
 │  ├─ main.tsx              # 入口
 │  └─ types.ts              # 数据与状态契约
@@ -157,6 +169,7 @@ CET-4/
 - **冒烟测试** `npm run test:smoke`：46 / 46 通过，覆盖总览 → 词汇闪卡/词库/自测 → 听力 l3 → 阅读 r3 → 写作 w1 → 翻译 t1 → 报告 → 设置 → 移动端；
 - **QA 端到端测试** `npm run test:e2e`：详见 [QA.md](./QA.md) 与 `tests/qa/last-run.json`（14 个用例、743 项断言，包含 TTS、导出下载、闪卡背面点击回归、移动端无溢出与设置/清空/示例恢复）；
 - **离线单文件验收** `npm run check:offline`：19 / 19 通过（`file://` 打开、无外网请求、字体加载、路由/刷新、闪卡与 localStorage 持久化、导出 JSON、TTS 进入播放态、390px 无溢出）；验证截图见 `tests/standalone/`；
+- **液态玻璃改造回归**：在上述测试全部重跑通过（`npx tsc --noEmit`、`npm run build`、46/46 冒烟、743/743 端到端、19/19 离线验收），并重新生成 `tests/screenshots/` 页面截图；
 - **独立评审**：`review/review-v1.md` 对 15 道阅读题、11 道听力题、词汇、写作范文、翻译参考逐项核对，并给出视觉体验建议；Critical/Major 项处理结果见该文件与 QA 报告。
 - 浏览器：本机 Microsoft Edge（Chromium 内核）无头模式 1440×1000 与 390×844/360×780；未对 Firefox/Safari 做真机验证（离线版在 Firefox/Safari 的 `file://` 存储行为可能不同，建议用 Edge/Chrome 打开离线版）。
 

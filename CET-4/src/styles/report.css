@@ -1,12 +1,67 @@
 /* ============================================================
-   Report page · inner surfaces for the Liquid Glass skin
-   The page's top-level tiles and panels are Glisse <Glass>
-   surfaces (material + rim come from glass.css). Everything in
-   here is content sitting on that glass: translucent whites,
-   white hairlines and a soft inner highlight. glass.css is
-   imported after this file, so rules that overlap with it are
-   scoped under .page-report (or beat it on specificity).
+   Report page · content on Liquid Glass
+   The page's four tiles and four big panels are Glisse <Glass>
+   surfaces (material, bend and rim come from glass.css). This
+   file only styles what sits on that glass.
+
+   Liquid pass notes:
+   · Dense read zones (the metric tiles and the four panels) get a
+     little more body and frost than the global ultra default, via
+     scoped --lg-glass / --lg-blur overrides on the Glass elements.
+     The wallpaper still shows through and still bends at the rim.
+   · Inner items (insight note, badge cards, timeline rows, icon
+     chips, pills) are clear glass: an outline, a top highlight and
+     at most a whisper of wash — no white/cream slabs.
+   · report.css is imported before glass.css, so rules that overlap
+     with it are scoped under .page-report / .lg-glass to win.
    ============================================================ */
+
+/* ---------- report read-zone tuning ---------- */
+
+.page-report {
+  /* Small type sits over the live wallpaper here, so the report keeps a
+     slightly deeper set of inks than the global tokens. */
+  --ink: #102b22;
+  --ink-3: #294538;
+  --muted: #2e4439;
+  --muted-2: #344a3f;
+  --orange-strong: #9c3b19;
+
+  /* Shared clear-glass strokes + washes for the inner items. */
+  --report-line: rgb(255 255 255 / 0.62);
+  --report-line-soft: rgb(255 255 255 / 0.4);
+  --report-wash: rgb(255 255 255 / 0.08);
+  --report-highlight: inset 0 1px 0 rgb(255 255 255 / 0.46);
+}
+
+/* The four large reading panels: a touch more body + frost so paragraphs,
+   values and percentages hold over the busy picture, without going milky.
+   The extra body is added on top of the user's level (clear → dense), so
+   the report still follows the transparency setting instead of replacing
+   it with a fixed tint. */
+.page-report .lg-glass.panel {
+  --lg-glass: rgb(
+    255 255 255 / clamp(0.25, calc(0.52 * var(--glass-fill-k, 1) + 0.11), 0.84)
+  );
+  --lg-blur: calc(26px * var(--glass-blur-k, 1));
+}
+
+/* Metric tiles: same idea, a little lighter so the numerals pop. */
+.page-report .lg-glass.metric-card {
+  --lg-glass: rgb(
+    255 255 255 / clamp(0.26, calc(0.52 * var(--glass-fill-k, 1) + 0.11), 0.84)
+  );
+  --lg-blur: calc(24px * var(--glass-blur-k, 1));
+}
+
+/* The learning-time tile stays dark glass — just dense enough to keep its
+   warm corner glow and light type from dissolving into the sunrise. */
+.page-report .lg-glass.metric-card--dark {
+  --lg-glass: rgb(
+    9 32 26 / clamp(0.78, calc(0.66 * var(--glass-dark-k, 1) + 0.25), 0.94)
+  );
+  --lg-blur: calc(28px * var(--glass-blur-k, 1));
+}
 
 /* ---------- demo note ---------- */
 
@@ -17,14 +72,12 @@
   flex-wrap: wrap;
   margin-bottom: 17px;
   padding: 10px 13px;
-  border: 0.5px solid rgb(255 255 255 / 0.6);
+  border: 0.5px solid rgb(255 255 255 / 0.72);
   border-radius: 15px;
-  background: rgb(255 242 233 / calc(0.5 * var(--glass-fill-k, 1)));
+  background: rgb(255 246 237 / 0.18);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.65),
-    0 16px 32px -28px rgb(23 54 44 / 0.4);
-  -webkit-backdrop-filter: blur(16px) saturate(1.35);
-  backdrop-filter: blur(16px) saturate(1.35);
+    inset 0 1px 0 rgb(255 255 255 / 0.58),
+    0 16px 32px -30px rgb(23 54 44 / 0.38);
 }
 
 .demo-banner-icon {
@@ -36,13 +89,18 @@
 .demo-banner p {
   flex: 1;
   min-width: 200px;
-  font-size: 11.5px;
+  font-size: 12px;
+  font-weight: 500;
   line-height: 1.65;
-  color: #6f4b34;
+  color: #57361f;
 }
 
 .demo-banner p strong {
-  color: #56321e;
+  color: #42230f;
+}
+
+.page-report .demo-banner .text-link {
+  color: #8a3a17;
 }
 
 /* ---------- metrics ---------- */
@@ -54,14 +112,13 @@
   margin-bottom: 17px;
 }
 
-/* Layout only: the four tiles are <Glass> surfaces, so their
-   background, rim and frost come from glass.css. */
+/* Layout for the tiles: their background, rim and bend are Glisse's. */
 .metric-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 156px;
-  padding: 16px 16px 13px;
+  min-height: 162px;
+  padding: 16px 16px 14px;
   overflow: hidden;
   border-radius: 22px;
 }
@@ -78,7 +135,7 @@
   height: 130px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #f6a176, #e9683b 62%, #cf562a);
-  opacity: 0.72;
+  opacity: 0.62;
   content: '';
   pointer-events: none;
 }
@@ -89,49 +146,53 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 35px;
-  height: 35px;
+  width: 36px;
+  height: 36px;
   margin-bottom: 9px;
-  border: 0.5px solid rgb(255 255 255 / 0.65);
-  border-radius: 11px;
-  background: rgb(255 255 255 / calc(0.46 * var(--glass-fill-k, 1)));
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7);
+  border: 0.5px solid rgb(255 255 255 / 0.66);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.09);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    0 8px 16px -14px rgb(15 40 32 / 0.45);
   color: var(--ink-3);
 }
 
+/* A tinted glass chip, not a cream fill: the tone lives in the glyph and a
+   low-alpha wash of the same hue. */
 .page-report .metric-icon--orange {
-  background: rgb(247 226 213 / calc(0.62 * var(--glass-fill-k, 1)));
-  color: #b84720;
+  background: rgb(233 104 59 / 0.15);
+  color: #ab421c;
 }
 
 .page-report .metric-icon--green {
-  background: rgb(227 236 223 / calc(0.62 * var(--glass-fill-k, 1)));
-  color: #3f6a51;
+  background: rgb(63 143 107 / 0.16);
+  color: #28684a;
 }
 
 .page-report .metric-icon--gold {
-  background: rgb(244 233 202 / calc(0.62 * var(--glass-fill-k, 1)));
-  color: #8b671f;
+  background: rgb(214 162 61 / 0.2);
+  color: #7d5811;
 }
 
 .page-report .metric-card--dark .metric-icon {
-  border-color: rgb(255 255 255 / 0.18);
-  background: rgb(255 255 255 / calc(0.12 * var(--glass-fill-k, 1)));
+  border-color: rgb(255 255 255 / 0.2);
+  background: rgb(255 255 255 / 0.08);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16);
-  color: #f3c39f;
+  color: #f6c7a4;
 }
 
 .metric-label {
   position: relative;
   z-index: 1;
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  color: var(--ink-3);
 }
 
 .metric-card--dark .metric-label {
-  color: #a8c0b4;
+  color: #cfe1d7;
 }
 
 .metric-value {
@@ -142,27 +203,28 @@
   gap: 4px;
   margin-top: 1px;
   font-family: var(--font-display);
-  font-size: 37px;
+  font-size: 38px;
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.03em;
   color: var(--ink);
+  font-variant-numeric: tabular-nums;
 }
 
 .metric-value small {
   font-family: var(--font-ui);
-  font-size: 10.5px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 700;
   letter-spacing: 0;
   color: var(--muted);
 }
 
 .metric-card--dark .metric-value {
-  color: #fbf7ed;
+  color: #fffaf0;
 }
 
 .metric-card--dark .metric-value small {
-  color: #c5d6cc;
+  color: #d7e4dc;
 }
 
 .metric-note {
@@ -170,13 +232,14 @@
   z-index: 1;
   margin-top: auto;
   padding-top: 8px;
-  font-size: 11.5px;
+  font-size: 12px;
+  font-weight: 500;
   line-height: 1.5;
   color: var(--muted);
 }
 
 .metric-card--dark .metric-note {
-  color: #a8c0b4;
+  color: #bed4c8;
 }
 
 /* ---------- report panels ---------- */
@@ -206,19 +269,30 @@
   flex-direction: column;
 }
 
+.page-report .panel-kicker {
+  font-size: 11px;
+  color: #772c0f;
+}
+
+.page-report .panel-note {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Insight note: a clear glass outline with a whisper of wash. */
 .page-report .weekly-insight {
   display: flex;
   align-items: flex-start;
-  gap: 6px;
+  gap: 7px;
   margin-top: auto;
-  padding: 9px 10px;
-  border: 0.5px solid rgb(255 255 255 / 0.55);
-  border-radius: 12px;
-  background: rgb(255 255 255 / calc(0.34 * var(--glass-fill-k, 1)));
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.55),
-    0 10px 22px -24px rgb(23 54 44 / 0.35);
-  font-size: 11.5px;
+  padding: 9px 11px;
+  border: 0.5px solid var(--report-line);
+  border-radius: 13px;
+  background: var(--report-wash);
+  box-shadow: var(--report-highlight);
+  font-size: 12px;
+  font-weight: 500;
   line-height: 1.6;
   color: var(--ink-3);
 }
@@ -233,20 +307,24 @@
 
 .weekly-chart {
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: 8px;
+  min-height: 0;
   margin-top: 4px;
 }
 
 .weekly-bars {
   display: flex;
+  flex: 1;
   align-items: flex-end;
   gap: clamp(5px, 1.35vw, 14px);
-  height: 184px;
-  padding: 7px 4px 0;
+  height: auto;
+  min-height: 190px;
+  padding: 8px 6px 0;
   background-image: linear-gradient(
     to top,
-    rgb(255 255 255 / calc(0.48 * var(--glass-fill-k, 1))) 1px,
+    rgb(23 54 44 / 0.13) 1px,
     transparent 1px
   );
   background-size: 100% 25%;
@@ -264,17 +342,18 @@
 }
 
 .weekly-value {
-  min-height: 15px;
+  min-height: 16px;
   font-family: var(--font-display);
-  font-size: 11px;
-  font-weight: 500;
+  font-size: 12px;
+  font-weight: 700;
   line-height: 1.2;
-  color: var(--muted);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
 }
 
 .weekly-col.is-today .weekly-value {
-  font-weight: 700;
-  color: var(--orange-strong);
+  font-weight: 800;
+  color: #8c3415;
 }
 
 .weekly-bar-track {
@@ -287,47 +366,54 @@
   min-height: 0;
 }
 
-/* A frosted well for each day's bar; glass.css also shares a
-   border-color for .weekly-bar-track, so this is scoped. */
+/* Clear glass well for each day's bar (glass.css shares a border-color with
+   this selector, so it is scoped here). */
 .page-report .weekly-bar-track {
-  border: 0.5px solid rgb(255 255 255 / 0.5);
-  border-radius: 9px;
-  background: rgb(255 255 255 / calc(0.26 * var(--glass-fill-k, 1)));
+  border: 0.5px solid rgb(255 255 255 / 0.52);
+  border-radius: 10px;
+  background: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.14),
+    rgb(255 255 255 / 0.035)
+  );
   box-shadow:
-    inset 0 1px 2px rgb(15 40 32 / 0.06),
-    inset 0 -1px 0 rgb(255 255 255 / 0.35);
+    inset 0 1px 2px rgb(15 40 32 / 0.07),
+    inset 0 -1px 0 rgb(255 255 255 / 0.32);
 }
 
 .weekly-bar {
   width: 100%;
   min-height: 3px;
-  border-radius: 9px;
-  background: linear-gradient(180deg, #bfcebb, #9db09a);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.42);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #8dcdb3 0%, #5aab8b 52%, #37886c 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    0 8px 16px -12px rgb(30 105 80 / 0.6);
   transition: height 0.6s cubic-bezier(0.22, 0.8, 0.3, 1);
 }
 
 .weekly-col.is-today .weekly-bar {
-  background: linear-gradient(180deg, #f38d63, #e9683b);
+  background: linear-gradient(180deg, #ffa272 0%, #ef7445 52%, #db5a2d 100%);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.45),
-    0 8px 16px -10px rgba(233, 104, 59, 0.65);
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    0 8px 16px -10px rgba(220, 92, 45, 0.72);
 }
 
 .weekly-col.is-empty .weekly-bar {
-  background: rgb(23 54 44 / 0.14);
+  background: rgb(23 54 44 / 0.22);
   box-shadow: none;
 }
 
 .weekly-weekday {
   margin-top: 1px;
   font-size: 11px;
-  font-weight: 600;
-  color: var(--muted);
+  font-weight: 700;
+  color: var(--ink-3);
 }
 
 .weekly-date {
-  font-size: 10px;
+  font-size: 10.5px;
+  font-weight: 500;
   color: var(--muted-2);
   line-height: 1.2;
 }
@@ -344,8 +430,9 @@
   gap: 8px;
   flex-wrap: wrap;
   padding-top: 8px;
-  border-top: 0.5px solid rgb(255 255 255 / 0.5);
-  font-size: 11px;
+  border-top: 0.5px solid rgb(23 54 44 / 0.13);
+  font-size: 11.5px;
+  font-weight: 500;
   color: var(--muted);
 }
 
@@ -357,9 +444,9 @@
 
 .legend-dot {
   display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin-left: 6px;
+  width: 7px;
+  height: 7px;
+  margin-left: 7px;
   border-radius: 2px;
 }
 
@@ -372,37 +459,38 @@
 }
 
 .legend-dot--past {
-  background: #a9bba5;
+  background: #4f9c80;
 }
 
 .weekly-foot-total strong {
   margin: 0 2px;
   font-family: var(--font-display);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--ink);
+  font-variant-numeric: tabular-nums;
 }
 
 /* skills */
 
 .overall-chip {
-  padding: 4px 9px;
-  border: 0.5px solid rgb(255 255 255 / 0.22);
+  padding: 4px 10px;
+  border: 0.5px solid rgb(255 255 255 / 0.32);
   border-radius: 999px;
-  background: rgb(20 42 34 / 0.82);
+  background: rgb(12 38 30 / 0.86);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.2),
-    0 8px 16px -12px rgb(10 30 24 / 0.5);
-  font-size: 10.5px;
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    0 8px 16px -12px rgb(10 30 24 / 0.55);
+  font-size: 11px;
   font-weight: 700;
-  color: #fbf7ed;
+  color: #fdfaf2;
   white-space: nowrap;
 }
 
 .skill-list {
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 12px;
   margin-top: 14px;
 }
 
@@ -422,8 +510,8 @@
 .skill-label {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 12px;
+  gap: 7px;
+  font-size: 12.5px;
   font-weight: 700;
   color: var(--ink);
 }
@@ -432,53 +520,57 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 25px;
-  height: 25px;
-  border: 0.5px solid rgb(255 255 255 / 0.6);
-  border-radius: 8px;
-  background: rgb(255 255 255 / calc(0.42 * var(--glass-fill-k, 1)));
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.65);
+  width: 27px;
+  height: 27px;
+  border: 0.5px solid rgb(255 255 255 / 0.62);
+  border-radius: 9px;
+  background: rgb(255 255 255 / 0.09);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    0 6px 12px -12px rgb(15 40 32 / 0.4);
   color: var(--ink-3);
 }
 
 .page-report .skill-icon--orange {
-  background: rgb(247 226 213 / calc(0.62 * var(--glass-fill-k, 1)));
-  color: #b84720;
+  background: rgb(233 104 59 / 0.15);
+  color: #ab421c;
 }
 
 .page-report .skill-icon--green {
-  background: rgb(227 236 223 / calc(0.62 * var(--glass-fill-k, 1)));
-  color: #3f6a51;
+  background: rgb(63 143 107 / 0.16);
+  color: #28684a;
 }
 
 .page-report .skill-icon--gold {
-  background: rgb(244 233 202 / calc(0.62 * var(--glass-fill-k, 1)));
-  color: #8b671f;
+  background: rgb(214 162 61 / 0.2);
+  color: #7d5811;
 }
 
 .page-report .skill-icon--blue {
-  background: rgb(226 234 238 / calc(0.62 * var(--glass-fill-k, 1)));
-  color: #3f6178;
+  background: rgb(100 135 160 / 0.17);
+  color: #2c5c78;
 }
 
 .page-report .skill-icon--rose {
-  background: rgb(242 222 219 / calc(0.62 * var(--glass-fill-k, 1)));
-  color: #9d4d46;
+  background: rgb(196 123 115 / 0.18);
+  color: #99423a;
 }
 
 .skill-top strong {
   font-family: var(--font-display);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 600;
   color: var(--ink);
+  font-variant-numeric: tabular-nums;
 }
 
-/* Skill bars are Glisse <Progress>: the rail comes from glass.css,
-   these rules keep each module's tone on its .lg-progress-fill. They
-   are scoped so they outrank glass.css's generic .lg-progress-fill
-   (glass.css is imported after this file). */
-.skill-progress {
-  height: 7px;
+/* Skill bars are Glisse <Progress>: the rail comes from glass.css, these
+   scoped rules give the rail enough contrast over the wallpaper and keep
+   each module's tone on its .lg-progress-fill. */
+.page-report .skill-progress.lg-progress {
+  height: 8px;
+  background: rgb(23 54 44 / 0.16);
+  box-shadow: inset 0 1px 1px rgb(15 40 32 / 0.14);
 }
 
 .page-report .skill-progress > .lg-progress-fill {
@@ -486,36 +578,37 @@
 }
 
 .page-report .skill-progress--orange > .lg-progress-fill {
-  background: linear-gradient(90deg, #ffb078, var(--orange));
+  background: linear-gradient(90deg, #ffa26c, #e9683b);
 }
 
 .page-report .skill-progress--green > .lg-progress-fill {
-  background: linear-gradient(90deg, #96b7a2, #6f967d);
+  background: linear-gradient(90deg, #64b492, #2f8a6a);
 }
 
 .page-report .skill-progress--gold > .lg-progress-fill {
-  background: linear-gradient(90deg, #e8c06c, #d6a23d);
+  background: linear-gradient(90deg, #efc05a, #cf9925);
 }
 
 .page-report .skill-progress--blue > .lg-progress-fill {
-  background: linear-gradient(90deg, #8fb0c2, #64879c);
+  background: linear-gradient(90deg, #7dafcd, #4a7fa2);
 }
 
 .page-report .skill-progress--rose > .lg-progress-fill {
-  background: linear-gradient(90deg, #dba49d, #c47b73);
+  background: linear-gradient(90deg, #e29a92, #bd6a62);
 }
 
 .skill-detail {
-  font-size: 11px;
+  font-size: 11.5px;
+  font-weight: 500;
   line-height: 1.5;
   color: var(--muted);
 }
 
 .page-report .skill-note {
-  margin-top: 12px;
-  padding-top: 9px;
-  border-top: 0.5px solid rgb(255 255 255 / 0.5);
-  font-size: 11px;
+  margin-top: 13px;
+  padding-top: 10px;
+  border-top: 0.5px solid rgb(23 54 44 / 0.13);
+  font-size: 11.5px;
   line-height: 1.6;
   color: var(--muted);
 }
@@ -529,41 +622,43 @@
   margin-top: 12px;
 }
 
+/* Clear glass outlines: unlocked cards are a little brighter and get a real
+   rim; locked ones are dashed. No white/cream slab behind the copy. */
 .page-report .badge-card {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
+  gap: 9px;
   padding: 9px 10px;
-  border: 0.5px solid rgb(255 255 255 / 0.5);
+  border: 0.5px solid var(--report-line-soft);
   border-radius: 14px;
-  background: rgb(255 255 255 / calc(0.24 * var(--glass-fill-k, 1)));
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.42);
+  background: rgb(255 255 255 / 0.03);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.24);
   transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    background-color 0.2s ease;
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .page-report .badge-card.is-unlocked {
-  border-color: rgb(255 255 255 / 0.72);
-  background: rgb(255 255 255 / calc(0.46 * var(--glass-fill-k, 1)));
+  border-color: rgb(255 255 255 / 0.74);
+  background: rgb(255 255 255 / 0.045);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.78),
-    0 10px 20px -22px rgb(23 54 44 / 0.55);
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    0 12px 24px -24px rgb(15 40 32 / 0.55);
 }
 
 .page-report .badge-card.is-unlocked:hover {
-  transform: translateY(-2px);
-  background: rgb(255 255 255 / calc(0.58 * var(--glass-fill-k, 1)));
+  border-color: rgb(255 255 255 / 0.96);
+  background: rgb(255 255 255 / 0.1);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.85),
-    0 14px 24px -20px rgb(23 54 44 / 0.45);
+    inset 0 1px 0 rgb(255 255 255 / 0.6),
+    0 14px 26px -22px rgb(15 40 32 / 0.5);
 }
 
 .page-report .badge-card.is-locked {
   border-style: dashed;
-  border-color: rgb(255 255 255 / 0.5);
-  background: rgb(255 255 255 / calc(0.12 * var(--glass-fill-k, 1)));
+  border-color: rgb(255 255 255 / 0.42);
+  background: rgb(255 255 255 / 0.015);
   box-shadow: none;
 }
 
@@ -572,39 +667,41 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 33px;
-  height: 33px;
+  width: 34px;
+  height: 34px;
   flex-shrink: 0;
-  border: 0.5px solid rgb(255 255 255 / 0.6);
-  border-radius: 10px;
-  background: rgb(255 255 255 / calc(0.42 * var(--glass-fill-k, 1)));
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.65);
+  border: 0.5px solid rgb(255 255 255 / 0.62);
+  border-radius: 11px;
+  background: rgb(255 255 255 / 0.09);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    0 6px 12px -12px rgb(15 40 32 / 0.4);
   color: var(--ink-3);
 }
 
 .page-report .badge-icon--orange {
-  background: rgb(247 226 213 / calc(0.62 * var(--glass-fill-k, 1)));
-  color: #b84720;
+  background: rgb(233 104 59 / 0.15);
+  color: #ab421c;
 }
 
 .page-report .badge-icon--green {
-  background: rgb(227 236 223 / calc(0.62 * var(--glass-fill-k, 1)));
-  color: #3f6a51;
+  background: rgb(63 143 107 / 0.16);
+  color: #28684a;
 }
 
 .page-report .badge-icon--gold {
-  background: rgb(244 233 202 / calc(0.62 * var(--glass-fill-k, 1)));
-  color: #8b671f;
+  background: rgb(214 162 61 / 0.2);
+  color: #7d5811;
 }
 
 .page-report .badge-icon--blue {
-  background: rgb(226 234 238 / calc(0.62 * var(--glass-fill-k, 1)));
-  color: #3f6178;
+  background: rgb(100 135 160 / 0.17);
+  color: #2c5c78;
 }
 
 .page-report .badge-icon--rose {
-  background: rgb(242 222 219 / calc(0.62 * var(--glass-fill-k, 1)));
-  color: #9d4d46;
+  background: rgb(196 123 115 / 0.18);
+  color: #99423a;
 }
 
 .badge-card.is-locked .badge-icon {
@@ -612,20 +709,21 @@
   filter: grayscale(0.35);
 }
 
+/* The lock pip is a tiny dark glass bead so it reads over the clear cards. */
 .badge-lock {
   position: absolute;
-  right: -4px;
-  bottom: -4px;
+  right: -5px;
+  bottom: -5px;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 15px;
-  height: 15px;
-  border: 0.5px solid rgb(255 255 255 / 0.9);
+  width: 16px;
+  height: 16px;
+  border: 0.5px solid rgb(255 255 255 / 0.48);
   border-radius: 50%;
-  background: rgb(255 255 255 / calc(0.86 * (0.5 + 0.5 * var(--glass-fill-k, 1))));
-  box-shadow: 0 4px 8px -5px rgb(15 40 32 / 0.45);
-  color: var(--muted);
+  background: rgb(13 37 30 / 0.9);
+  box-shadow: 0 4px 8px -4px rgb(8 25 20 / 0.6);
+  color: #f6f1e4;
 }
 
 .badge-copy {
@@ -634,7 +732,7 @@
 
 .badge-copy strong {
   display: block;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1.4;
   color: var(--ink);
@@ -647,29 +745,32 @@
   color: var(--muted);
 }
 
+/* Progress pill: clear outline by default; "lit" badges get a small jade
+   glass tint so the colour coding stays without a cream pill. */
 .page-report .badge-progress {
   display: inline-block;
   margin-top: 4px;
-  padding: 1px 6px;
-  border: 0.5px solid rgb(255 255 255 / 0.55);
+  padding: 1px 7px;
+  border: 0.5px solid rgb(255 255 255 / 0.52);
   border-radius: 999px;
-  background: rgb(251 240 232 / calc(0.72 * var(--glass-fill-k, 1)));
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6);
+  background: rgb(255 255 255 / 0.05);
+  box-shadow: none;
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.02em;
-  color: var(--orange-strong);
+  color: var(--muted);
 }
 
 .page-report .badge-card.is-unlocked .badge-progress {
-  border-color: rgb(255 255 255 / 0.65);
-  background: rgb(228 239 231 / calc(0.78 * var(--glass-fill-k, 1)));
-  color: #2f6144;
+  border-color: rgb(163 222 190 / 0.72);
+  background: rgb(46 128 92 / 0.3);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28);
+  color: #0f3a29;
 }
 
 .page-report .badge-card.is-locked .badge-progress {
-  border-color: rgb(255 255 255 / 0.5);
-  background: rgb(255 255 255 / calc(0.4 * var(--glass-fill-k, 1)));
+  border-color: rgb(255 255 255 / 0.42);
+  background: rgb(255 255 255 / 0.04);
   color: var(--muted);
 }
 
@@ -678,65 +779,67 @@
 .timeline-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  margin-top: 10px;
+  gap: 5px;
+  margin-top: 11px;
 }
 
-/* Frosted rows: subtle translucent fill, white hairline and inner
-   highlight. Scoped so it wins over glass.css's shared border-color. */
+/* Clear-glass rows: hairline outline + faint wash + a little local blur so
+   the timeline reads as seven distinct strips of glass, not white cards. */
 .page-report .timeline-item {
   display: flex;
   align-items: flex-start;
   gap: 9px;
   padding: 6px 9px;
-  border: 0.5px solid rgb(255 255 255 / 0.42);
+  border: 0.5px solid var(--report-line-soft);
   border-radius: 12px;
-  background: rgb(255 255 255 / calc(0.2 * var(--glass-fill-k, 1)));
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.36);
+  background: rgb(255 255 255 / 0.035);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.26);
 }
 
 .timeline-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 31px;
-  height: 31px;
+  width: 32px;
+  height: 32px;
   flex-shrink: 0;
-  border: 0.5px solid rgb(255 255 255 / 0.6);
+  border: 0.5px solid rgb(255 255 255 / 0.62);
   border-radius: 10px;
-  background: rgb(255 255 255 / calc(0.42 * var(--glass-fill-k, 1)));
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.65);
+  background: rgb(255 255 255 / 0.09);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    0 6px 12px -12px rgb(15 40 32 / 0.4);
   color: var(--ink-3);
 }
 
 .page-report .timeline-icon--vocab {
-  background: rgb(247 226 213 / calc(0.62 * var(--glass-fill-k, 1)));
-  color: #b84720;
+  background: rgb(233 104 59 / 0.15);
+  color: #ab421c;
 }
 
 .page-report .timeline-icon--listening {
-  background: rgb(227 236 223 / calc(0.62 * var(--glass-fill-k, 1)));
-  color: #3f6a51;
+  background: rgb(63 143 107 / 0.16);
+  color: #28684a;
 }
 
 .page-report .timeline-icon--reading {
-  background: rgb(244 233 202 / calc(0.62 * var(--glass-fill-k, 1)));
-  color: #8b671f;
+  background: rgb(214 162 61 / 0.2);
+  color: #7d5811;
 }
 
 .page-report .timeline-icon--writing {
-  background: rgb(226 234 238 / calc(0.62 * var(--glass-fill-k, 1)));
-  color: #3f6178;
+  background: rgb(100 135 160 / 0.17);
+  color: #2c5c78;
 }
 
 .page-report .timeline-icon--translation {
-  background: rgb(242 222 219 / calc(0.62 * var(--glass-fill-k, 1)));
-  color: #9d4d46;
+  background: rgb(196 123 115 / 0.18);
+  color: #99423a;
 }
 
 .page-report .timeline-icon--quiz {
-  background: rgb(235 229 241 / calc(0.62 * var(--glass-fill-k, 1)));
-  color: #5e4a72;
+  background: rgb(122 95 162 / 0.17);
+  color: #5b4475;
 }
 
 .timeline-copy {
@@ -762,7 +865,8 @@
 
 .timeline-time {
   flex-shrink: 0;
-  font-size: 10.5px;
+  font-size: 11px;
+  font-weight: 600;
   color: var(--muted-2);
   white-space: nowrap;
 }
@@ -781,18 +885,18 @@
   gap: 7px;
   margin-top: 12px;
   padding: 24px 12px 20px;
-  border: 1px dashed rgb(255 255 255 / 0.62);
+  border: 0.5px dashed rgb(255 255 255 / 0.62);
   border-radius: 16px;
-  background: rgb(255 255 255 / calc(0.2 * var(--glass-fill-k, 1)));
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4);
+  background: rgb(255 255 255 / 0.03);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3);
   text-align: center;
 }
 
 .page-report .timeline-empty .empty-icon {
   border: 0.5px solid rgb(255 255 255 / 0.7);
-  background: rgb(255 240 230 / calc(0.66 * var(--glass-fill-k, 1)));
+  background: rgb(233 104 59 / 0.16);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.75),
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
     0 10px 22px -18px rgb(233 104 59 / 0.45);
   color: var(--orange-strong);
 }
@@ -805,7 +909,7 @@
 
 .timeline-empty p {
   max-width: 280px;
-  font-size: 11px;
+  font-size: 11.5px;
   line-height: 1.65;
   color: var(--muted);
 }
@@ -833,12 +937,12 @@
   }
 
   .weekly-bars {
-    height: 160px;
+    min-height: 164px;
   }
 
   .metric-card {
-    min-height: 140px;
-    padding: 13px 12px 11px;
+    min-height: 146px;
+    padding: 13px 12px 12px;
     border-radius: 19px;
   }
 
@@ -857,17 +961,18 @@
   }
 
   .metric-card {
-    min-height: 138px;
+    min-height: 144px;
   }
 
   .metric-icon {
-    width: 30px;
-    height: 30px;
+    width: 31px;
+    height: 31px;
     margin-bottom: 6px;
+    border-radius: 10px;
   }
 
   .metric-label {
-    font-size: 11px;
+    font-size: 11.5px;
   }
 
   .metric-value {
@@ -875,28 +980,28 @@
   }
 
   .metric-value small {
-    font-size: 10px;
+    font-size: 10.5px;
   }
 
   .metric-note {
-    font-size: 10.5px;
+    font-size: 11px;
   }
 
   .weekly-bars {
     gap: 3px;
-    height: 148px;
+    min-height: 150px;
   }
 
   .weekly-value {
-    font-size: 10.5px;
+    font-size: 11px;
   }
 
   .weekly-weekday {
-    font-size: 10.5px;
+    font-size: 11px;
   }
 
   .weekly-date {
-    font-size: 9.5px;
+    font-size: 10px;
   }
 
   .badge-grid {

@@ -1481,57 +1481,151 @@
 }
 
 /* ============================================================
-   Liquid Glass · Vocabulary inner surfaces
+   Liquid Glass · Vocabulary readability pass
    The three .vocab-panel shells are Glisse <Glass> (Vocabulary.tsx).
    Everything below is CSS-only: nothing inside a glass panel is itself a
-   nested <Glass>. Inner cards are translucent whites with a white hairline,
-   an inner top highlight and a soft shadow; state colours keep their tint.
+   nested <Glass>. The panels stay clear — the wallpaper is still visible and
+   keeps bending through their bevels; the text-dense panels simply take a
+   little more of Glisse's own fill/blur tokens. Inner items are clear glass
+   outlines and tinted state colours rather than opaque cream cards.
    The flashcard stays a real 3D flip: no filter / backdrop-filter is put on
    .flashcard or .flash-face, so preserve-3d and backface-visibility work.
    Selectors are scoped under .page-vocab .lg-glass to outrank glass.css.
+   The global liquid hover hook owns transform + transition on the controls it
+   matches, so nothing here sets those on .btn / .tab-btn / .filter-chip /
+   .word-row / .quiz-option / .text-link / .audio-btn / .icon-btn / etc.
    ============================================================ */
+
+/* ---------- the three Glass panels: a little more body where text is dense ---------- */
+
+.page-vocab .lg-glass.vocab-panel--cards {
+  --lg-glass: rgb(255 255 255 / calc(0.14 + 0.34 * var(--glass-fill-k, 1)));
+  --lg-blur: calc(24px * var(--glass-blur-k, 1));
+}
+
+.page-vocab .lg-glass.vocab-panel--list,
+.page-vocab .lg-glass.vocab-panel--quiz {
+  --lg-glass: rgb(255 255 255 / calc(0.18 + 0.38 * var(--glass-fill-k, 1)));
+  --lg-blur: calc(26px * var(--glass-blur-k, 1));
+}
+
+/* ---------- tabs ---------- */
+
+.page-vocab .tab-bar {
+  border-color: rgb(255 255 255 / 0.62);
+  background: rgb(255 255 255 / calc(0.12 + 0.4 * var(--glass-fill-k, 1)));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.6),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.3),
+    0 10px 24px -22px rgb(15 40 32 / 0.45);
+}
+
+.page-vocab .tab-btn {
+  color: var(--ink-2);
+}
+
+.page-vocab .tab-btn:hover {
+  color: var(--ink);
+}
+
+.page-vocab .tab-btn.is-active {
+  background: rgb(255 255 255 / calc(0.62 + 0.2 * var(--glass-fill-k, 1)));
+  color: var(--ink);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.7),
+    0 6px 14px -8px rgb(15 40 32 / 0.34);
+}
+
+.page-vocab .tab-btn.is-active svg {
+  color: var(--orange-strong);
+}
+
+.page-vocab .vocab-tabs-note {
+  gap: 6px;
+  padding: 5px 11px;
+  border: 1px solid rgb(255 255 255 / 0.6);
+  border-radius: 999px;
+  background: rgb(255 255 255 / calc(0.12 + 0.4 * var(--glass-fill-k, 1)));
+  color: var(--ink-2);
+  font-weight: 600;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.62),
+    0 8px 18px -18px rgb(15 40 30 / 0.4);
+}
 
 /* ---------- flashcard faces ---------- */
 
 .page-vocab .lg-glass .flash-face {
-  border: 1px solid rgb(255 255 255 / 0.68);
+  border: 1px solid rgb(255 255 255 / 0.74);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.85),
-    inset 0 0 0 0.5px rgb(255 255 255 / 0.28),
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.3),
     0 28px 54px -32px rgb(15 40 32 / 0.46);
 }
 
+/* The front keeps the wallpaper in view: a clear pane with just enough white
+   body to carry the small print. No backdrop-filter here (3D flip). */
 .page-vocab .lg-glass .flash-face--front {
-  background-color: rgb(255 255 255 / calc(0.46 * var(--glass-fill-k, 1)));
-  background-image: radial-gradient(
-      rgb(23 54 44 / 0.04) 0.8px,
-      transparent 0.8px
-    ),
+  background-color: rgb(255 255 255 / calc(0.56 * var(--glass-fill-k, 1)));
+  background-image:
+    radial-gradient(rgb(23 54 44 / 0.04) 0.8px, transparent 0.8px),
     linear-gradient(
       158deg,
-      rgb(255 255 255 / calc(0.74 * var(--glass-fill-k, 1))) 0%,
-      rgb(255 247 235 / calc(0.38 * var(--glass-fill-k, 1))) 100%
+      rgb(255 255 255 / calc(0.3 + 0.65 * var(--glass-fill-k, 1))) 0%,
+      rgb(255 247 235 / calc(0.05 + 0.44 * var(--glass-fill-k, 1))) 100%
     );
   background-size: 20px 20px, auto;
 }
 
-.page-vocab .lg-glass .flash-face--front .word-pos {
-  background: rgb(255 255 255 / calc(0.58 * var(--glass-fill-k, 1)));
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7);
+.page-vocab .lg-glass .flash-face--front .flash-face-index {
+  color: var(--ink-3);
 }
 
+.page-vocab .lg-glass .flash-face--front .flash-hint {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.page-vocab .lg-glass .flash-face--front .word-pos {
+  background: rgb(255 255 255 / calc(0.3 + 0.34 * var(--glass-fill-k, 1)));
+  color: var(--ink-2);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.72),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.5);
+}
+
+.page-vocab .lg-glass .flash-face--front .flash-face-bottom {
+  border-top-color: rgb(23 54 44 / 0.16);
+  color: var(--ink-3);
+}
+
+.page-vocab .lg-glass .flash-face--front .btn-outline {
+  border-color: rgb(255 255 255 / 0.78);
+  background-color: rgb(255 255 255 / calc(0.3 + 0.3 * var(--glass-fill-k, 1)));
+  color: var(--ink);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.75),
+    0 8px 18px -16px rgb(15 40 32 / 0.4);
+}
+
+.page-vocab .lg-glass .flash-face--front .btn-outline:hover {
+  border-color: rgb(255 255 255 / 0.95);
+  background-color: rgb(255 255 255 / calc(0.4 + 0.35 * var(--glass-fill-k, 1)));
+  color: var(--ink);
+}
+
+/* The back stays a deep, nearly opaque green so the light text always reads. */
 .page-vocab .lg-glass .flash-face--back {
   border-color: rgb(255 255 255 / 0.16);
-  background-color: rgb(15 40 32 / 0.84);
-  background-image: radial-gradient(
-      rgb(255 255 255 / calc(0.055 * var(--glass-fill-k, 1))) 0.8px,
-      transparent 0.8px
-    ),
+  background-color: rgb(15 40 32 / 0.86);
+  background-image:
+    radial-gradient(rgb(255 255 255 / 0.06) 0.8px, transparent 0.8px),
     linear-gradient(
       158deg,
-      rgb(41 88 73 / 0.9) 0%,
-      rgb(20 50 40 / 0.9) 55%,
-      rgb(12 34 27 / 0.94) 100%
+      rgb(41 88 73 / 0.92) 0%,
+      rgb(20 50 40 / 0.92) 55%,
+      rgb(12 34 27 / 0.95) 100%
     );
   background-size: 19px 19px, auto;
   color: #f7f3e8;
@@ -1541,38 +1635,66 @@
     0 28px 54px -30px rgb(8 28 22 / 0.66);
 }
 
-.page-vocab .lg-glass .flash-face--back .flash-example {
-  border-color: rgb(255 255 255 / 0.12);
-  background: rgb(255 255 255 / calc(0.07 * var(--glass-fill-k, 1)));
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+/* glass.css's light audio button is ink-on-white; on the dark back it needs the
+   inverse treatment. (Matched by the hover hook — colours only, no transform.) */
+.page-vocab .lg-glass .flash-face--back .audio-btn {
+  border-color: rgb(255 255 255 / 0.3);
+  background-color: rgb(255 255 255 / 0.14);
+  color: #f9f5ea;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
 }
 
-/* ---------- flashcard assessment buttons ---------- */
+.page-vocab .lg-glass .flash-face--back .audio-btn:hover {
+  border-color: rgb(255 255 255 / 0.5);
+  background-color: rgb(255 255 255 / 0.24);
+  color: #fffdf5;
+}
+
+.page-vocab .lg-glass .flash-face--back .flash-example {
+  border-color: rgb(255 255 255 / 0.14);
+  background: rgb(255 255 255 / 0.075);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1);
+}
+
+.page-vocab .lg-glass .flash-face--back .soft-chip {
+  border-color: rgb(255 255 255 / 0.16);
+  background: rgb(255 255 255 / 0.09);
+  color: #eef3ee;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1);
+}
+
+/* ---------- flashcard assessment buttons (not part of the global hover hook;
+   they keep their own small lift from the base rule) ---------- */
 
 .page-vocab .lg-glass .assess-btn {
-  border: 1px solid rgb(255 255 255 / 0.58);
-  background-color: rgb(255 255 255 / calc(0.4 * var(--glass-fill-k, 1)));
+  border: 1px solid rgb(255 255 255 / 0.66);
+  background-color: rgb(255 255 255 / calc(0.1 + 0.32 * var(--glass-fill-k, 1)));
   color: var(--ink);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    inset 0 1px 0 rgb(255 255 255 / 0.72),
     0 12px 24px -18px rgb(15 40 32 / 0.42);
-  -webkit-backdrop-filter: blur(16px) saturate(1.45);
-  backdrop-filter: blur(16px) saturate(1.45);
 }
 
 .page-vocab .lg-glass .assess-btn:hover {
-  background-color: rgb(255 255 255 / calc(0.58 * var(--glass-fill-k, 1)));
+  background-color: rgb(255 255 255 / calc(0.2 + 0.36 * var(--glass-fill-k, 1)));
+  border-color: rgb(255 255 255 / 0.88);
+}
+
+.page-vocab .lg-glass .assess-btn small {
+  opacity: 0.86;
 }
 
 .page-vocab .lg-glass .assess-btn--again .assess-icon {
-  background: rgb(255 255 255 / calc(0.55 * var(--glass-fill-k, 1)));
-  color: var(--ink-3);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7);
+  background: rgb(255 255 255 / calc(0.24 + 0.32 * var(--glass-fill-k, 1)));
+  color: var(--ink-2);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.72),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.45);
 }
 
 .page-vocab .lg-glass .assess-btn--known {
-  border-color: rgb(255 255 255 / 0.2);
-  background-color: rgb(18 46 38 / 0.82);
+  border-color: rgb(255 255 255 / 0.22);
+  background-color: rgb(18 46 38 / 0.88);
   color: #fbf7ed;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.2),
@@ -1580,25 +1702,40 @@
 }
 
 .page-vocab .lg-glass .assess-btn--known:hover {
-  background-color: rgb(25 58 48 / 0.9);
+  background-color: rgb(25 58 48 / 0.93);
+  border-color: rgb(255 255 255 / 0.3);
 }
 
-/* ---------- frosted tags & status pills (keep their colour coding) ---------- */
+.page-vocab .lg-glass .assess-btn--known .assess-icon {
+  background: rgb(255 255 255 / 0.14);
+  color: #f8d2b7;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16);
+}
+
+/* ---------- tags & status pills: stronger tinted glass, still not stickers ---------- */
+
+.page-vocab .lg-glass .tag {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
+}
 
 .page-vocab .lg-glass .tag--high {
-  background-color: rgb(248 224 210 / calc(0.78 * var(--glass-fill-k, 1)));
+  background-color: rgb(248 220 204 / calc(0.4 + 0.36 * var(--glass-fill-k, 1)));
+  color: #8f3515;
 }
 
 .page-vocab .lg-glass .tag--core {
-  background-color: rgb(228 235 219 / calc(0.78 * var(--glass-fill-k, 1)));
+  background-color: rgb(222 235 214 / calc(0.4 + 0.36 * var(--glass-fill-k, 1)));
+  color: #335840;
 }
 
 .page-vocab .lg-glass .tag--adv {
-  background-color: rgb(241 231 200 / calc(0.78 * var(--glass-fill-k, 1)));
+  background-color: rgb(245 232 194 / calc(0.4 + 0.36 * var(--glass-fill-k, 1)));
+  color: #6b4e12;
 }
 
 .page-vocab .lg-glass .tag--conf {
-  background-color: rgb(235 229 241 / calc(0.78 * var(--glass-fill-k, 1)));
+  background-color: rgb(233 226 242 / calc(0.4 + 0.36 * var(--glass-fill-k, 1)));
+  color: #514066;
 }
 
 .page-vocab .lg-glass .status-pill {
@@ -1606,91 +1743,251 @@
 }
 
 .page-vocab .lg-glass .status-pill--unseen {
-  background-color: rgb(237 233 223 / calc(0.72 * var(--glass-fill-k, 1)));
+  background-color: rgb(232 227 217 / calc(0.42 + 0.34 * var(--glass-fill-k, 1)));
+  color: #3d4f45;
 }
 
 .page-vocab .lg-glass .status-pill--learning {
-  background-color: rgb(246 231 200 / calc(0.74 * var(--glass-fill-k, 1)));
+  background-color: rgb(246 226 186 / calc(0.42 + 0.34 * var(--glass-fill-k, 1)));
+  color: #694b10;
 }
 
 .page-vocab .lg-glass .status-pill--mastered {
-  background-color: rgb(220 235 220 / calc(0.72 * var(--glass-fill-k, 1)));
+  background-color: rgb(210 232 212 / calc(0.42 + 0.34 * var(--glass-fill-k, 1)));
+  color: #245238;
 }
 
 /* ---------- word list ---------- */
 
+.page-vocab .lg-glass .search-field {
+  border-color: rgb(255 255 255 / 0.72);
+  background: rgb(255 255 255 / calc(0.16 + 0.42 * var(--glass-fill-k, 1)));
+  color: var(--ink-3);
+  box-shadow:
+    inset 0 1px 2px rgb(15 40 32 / 0.06),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.4);
+}
+
+.page-vocab .lg-glass .search-field:focus-within {
+  border-color: var(--orange);
+  background: rgb(255 255 255 / calc(0.24 + 0.44 * var(--glass-fill-k, 1)));
+  box-shadow:
+    0 0 0 3px rgb(233 104 59 / 0.16),
+    inset 0 1px 2px rgb(15 40 32 / 0.05);
+}
+
+.page-vocab .lg-glass .search-field input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.page-vocab .lg-glass .search-clear {
+  border: 1px solid rgb(255 255 255 / 0.62);
+  background: rgb(255 255 255 / calc(0.2 + 0.38 * var(--glass-fill-k, 1)));
+  color: var(--ink-2);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.65);
+}
+
+.page-vocab .lg-glass .search-clear:hover {
+  background: rgb(255 255 255 / calc(0.3 + 0.42 * var(--glass-fill-k, 1)));
+  color: var(--orange-strong);
+}
+
+.page-vocab .lg-glass .filter-group {
+  border-color: rgb(255 255 255 / 0.62);
+  background: rgb(255 255 255 / calc(0.12 + 0.42 * var(--glass-fill-k, 1)));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    inset 0 1px 3px rgb(15 40 32 / 0.05);
+}
+
+.page-vocab .lg-glass .filter-chip {
+  color: var(--ink-2);
+}
+
+.page-vocab .lg-glass .filter-chip:hover {
+  color: var(--ink);
+}
+
+.page-vocab .lg-glass .filter-chip span {
+  background: rgb(23 54 44 / 0.1);
+  color: var(--ink-2);
+}
+
+.page-vocab .lg-glass .filter-chip.is-active {
+  background: rgb(255 255 255 / calc(0.62 + 0.2 * var(--glass-fill-k, 1)));
+  color: var(--ink);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.7),
+    0 6px 14px -8px rgb(15 40 32 / 0.36);
+}
+
+.page-vocab .lg-glass .filter-chip.is-active span {
+  background: rgb(23 54 44 / 0.14);
+  color: var(--ink);
+}
+
+.page-vocab .lg-glass .tag-select select {
+  border-color: rgb(255 255 255 / 0.64);
+  background-color: rgb(255 255 255 / calc(0.16 + 0.42 * var(--glass-fill-k, 1)));
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%233f574d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  color: var(--ink-2);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    inset 0 1px 2px rgb(15 40 32 / 0.05);
+}
+
+.page-vocab .lg-glass .word-list-meta {
+  color: var(--ink-2);
+}
+
+.page-vocab .lg-glass .word-list-head {
+  color: var(--ink-2);
+}
+
 .page-vocab .lg-glass .word-row {
-  border: 1px solid rgb(255 255 255 / 0.5);
-  background: rgb(255 255 255 / calc(0.36 * var(--glass-fill-k, 1)));
+  border: 1px solid rgb(255 255 255 / 0.58);
+  background: rgb(255 255 255 / calc(0.08 + 0.32 * var(--glass-fill-k, 1)));
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.55),
     0 10px 22px -24px rgb(15 40 32 / 0.4);
 }
 
 .page-vocab .lg-glass .word-row:hover {
-  border-color: rgb(255 255 255 / 0.82);
-  background: rgb(255 255 255 / calc(0.58 * var(--glass-fill-k, 1)));
+  border-color: rgb(255 255 255 / 0.86);
+  background: rgb(255 255 255 / calc(0.14 + 0.42 * var(--glass-fill-k, 1)));
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    inset 0 1px 0 rgb(255 255 255 / 0.82),
     0 14px 26px -22px rgb(15 40 32 / 0.45);
 }
 
+.page-vocab .lg-glass .word-phonetic {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.page-vocab .lg-glass .word-cell--meaning {
+  color: var(--ink-2);
+}
+
+.page-vocab .lg-glass .word-cell--meaning .word-pos {
+  background: rgb(255 255 255 / calc(0.34 + 0.3 * var(--glass-fill-k, 1)));
+  color: var(--ink-2);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.65),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.45);
+}
+
+.page-vocab .lg-glass .row-action {
+  color: var(--ink-2);
+}
+
 .page-vocab .lg-glass .row-action:hover {
-  background: rgb(233 104 59 / 0.13);
+  background: rgb(233 104 59 / 0.16);
   color: var(--orange-strong);
+}
+
+.page-vocab .lg-glass .list-pagination {
+  border-top-color: rgb(255 255 255 / 0.5);
+  color: var(--ink-2);
+}
+
+.page-vocab .lg-glass .empty-state p {
+  color: var(--ink-2);
+}
+
+.page-vocab .lg-glass .empty-icon {
+  background: rgb(255 255 255 / calc(0.2 + 0.3 * var(--glass-fill-k, 1)));
+  border-color: rgb(255 255 255 / 0.68);
+  color: var(--orange-strong);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.72),
+    0 12px 24px -18px rgb(120 60 30 / 0.35);
 }
 
 /* ---------- quiz: intro ---------- */
 
 .page-vocab .lg-glass .quiz-intro {
   padding: 16px 18px;
-  border: 1px solid rgb(255 255 255 / 0.55);
+  border: 1px solid rgb(255 255 255 / 0.44);
   border-radius: 22px;
-  background: linear-gradient(
-    158deg,
-    rgb(255 255 255 / calc(0.42 * var(--glass-fill-k, 1))) 0%,
-    rgb(255 255 255 / calc(0.18 * var(--glass-fill-k, 1))) 100%
-  );
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.68),
-    0 20px 44px -34px rgb(10 36 28 / 0.36);
+  background: rgb(255 255 255 / calc(0.04 + 0.1 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4);
 }
 
 .page-vocab .lg-glass .quiz-intro-art {
-  border: 1px solid rgb(255 255 255 / 0.6);
+  border: 1px solid rgb(255 255 255 / 0.68);
   background: linear-gradient(
     150deg,
-    rgb(255 241 228 / calc(0.74 * var(--glass-fill-k, 1))),
-    rgb(247 216 196 / calc(0.48 * var(--glass-fill-k, 1)))
+    rgb(255 255 255 / calc(0.16 + 0.3 * var(--glass-fill-k, 1))) 0%,
+    rgb(255 236 218 / calc(0.08 + 0.28 * var(--glass-fill-k, 1))) 100%
   );
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    inset 0 1px 0 rgb(255 255 255 / 0.72),
     0 20px 38px -28px rgb(120 60 30 / 0.42);
 }
 
+.page-vocab .lg-glass .quiz-intro-sun {
+  opacity: 0.86;
+}
+
 .page-vocab .lg-glass .quiz-intro-card {
-  border-color: rgb(255 255 255 / 0.2);
-  background: rgb(23 54 44 / 0.88);
+  border-color: rgb(255 255 255 / 0.22);
+  background: rgb(23 54 44 / 0.9);
   color: #fbf7ed;
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
     0 22px 38px -18px rgb(23 54 44 / 0.6);
 }
 
-/* ---------- quiz: card, result, options, feedback ---------- */
+.page-vocab .lg-glass .quiz-intro-spark--one {
+  color: var(--orange-strong);
+}
+
+.page-vocab .lg-glass .quiz-intro-spark--two {
+  color: #fbf7ed;
+}
+
+.page-vocab .lg-glass .quiz-intro-copy > p {
+  color: var(--ink-2);
+}
+
+.page-vocab .lg-glass .quiz-intro-points li {
+  color: var(--ink-2);
+}
+
+.page-vocab .lg-glass .quiz-intro-points svg {
+  color: #2f6a4a;
+}
+
+.page-vocab .lg-glass .quiz-intro .btn-ghost {
+  border-color: rgb(255 255 255 / 0.62);
+  background-color: rgb(255 255 255 / calc(0.12 + 0.34 * var(--glass-fill-k, 1)));
+  color: var(--ink-2);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6);
+}
+
+.page-vocab .lg-glass .quiz-intro .btn-ghost:hover {
+  border-color: rgb(255 255 255 / 0.8);
+  background-color: rgb(255 255 255 / calc(0.2 + 0.38 * var(--glass-fill-k, 1)));
+  color: var(--ink);
+}
+
+/* ---------- quiz: playing ---------- */
 
 .page-vocab .lg-glass .quiz-card,
 .page-vocab .lg-glass .quiz-result {
-  border: 1px solid rgb(255 255 255 / 0.62);
-  background-color: rgb(255 255 255 / calc(0.36 * var(--glass-fill-k, 1)));
+  border: 1px solid rgb(255 255 255 / 0.68);
+  background-color: rgb(255 255 255 / calc(0.1 + 0.24 * var(--glass-fill-k, 1)));
   background-image: linear-gradient(
     158deg,
-    rgb(255 255 255 / calc(0.52 * var(--glass-fill-k, 1))) 0%,
-    rgb(255 255 255 / calc(0.2 * var(--glass-fill-k, 1))) 100%
+    rgb(255 255 255 / calc(0.14 + 0.32 * var(--glass-fill-k, 1))) 0%,
+    rgb(255 255 255 / calc(0.04 + 0.2 * var(--glass-fill-k, 1))) 100%
   );
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.8),
-    inset 0 0 0 0.5px rgb(255 255 255 / 0.22),
+    inset 0 1px 0 rgb(255 255 255 / 0.82),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.24),
     0 22px 44px -32px rgb(10 36 28 / 0.42);
 }
 
@@ -1700,82 +1997,182 @@
 }
 
 /* Glisse's fill moves with transform; keep the old bar's soft slide. */
+.page-vocab .lg-glass .quiz-progress {
+  background: rgb(23 54 44 / 0.14);
+  box-shadow: inset 0 1px 2px rgb(15 40 32 / 0.1);
+}
+
 .page-vocab .lg-glass .quiz-progress .lg-progress-fill {
   transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.3, 1);
 }
 
+.page-vocab .lg-glass .quiz-counter {
+  color: var(--ink-2);
+}
+
+.page-vocab .lg-glass .quiz-prompt-label {
+  color: var(--ink-3);
+}
+
+.page-vocab .lg-glass .quiz-pos {
+  background: rgb(255 255 255 / calc(0.34 + 0.3 * var(--glass-fill-k, 1)));
+  color: var(--ink-2);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.65),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.45);
+}
+
 .page-vocab .lg-glass .quiz-option {
-  border: 1px solid rgb(255 255 255 / 0.56);
-  background-color: rgb(255 255 255 / calc(0.32 * var(--glass-fill-k, 1)));
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
+  border: 1px solid rgb(255 255 255 / 0.66);
+  background-color: rgb(255 255 255 / calc(0.1 + 0.3 * var(--glass-fill-k, 1)));
+  color: var(--ink);
+  font-weight: 500;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6);
 }
 
 .page-vocab .lg-glass .quiz-option:hover:not(:disabled) {
-  border-color: rgb(255 255 255 / 0.85);
-  background-color: rgb(255 255 255 / calc(0.55 * var(--glass-fill-k, 1)));
+  border-color: rgb(255 255 255 / 0.9);
+  background-color: rgb(255 255 255 / calc(0.2 + 0.36 * var(--glass-fill-k, 1)));
+}
+
+.page-vocab .lg-glass
+  .quiz-option:not(.is-picked):not(.is-answer):not(.is-wrong)
+  .option-letter {
+  background: rgb(255 255 255 / calc(0.3 + 0.3 * var(--glass-fill-k, 1)));
+  color: var(--ink-2);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.5);
 }
 
 .page-vocab .lg-glass .quiz-option.is-picked {
-  border-color: rgb(23 54 44 / 0.45);
-  background-color: rgb(255 255 255 / calc(0.62 * var(--glass-fill-k, 1)));
+  border-color: rgb(23 54 44 / 0.55);
+  background-color: rgb(255 255 255 / calc(0.4 + 0.22 * var(--glass-fill-k, 1)));
   box-shadow:
-    inset 0 0 0 1px rgb(23 54 44 / 0.45),
-    inset 0 1px 0 rgb(255 255 255 / 0.7);
+    inset 0 0 0 1px rgb(23 54 44 / 0.5),
+    inset 0 1px 0 rgb(255 255 255 / 0.72);
 }
 
 .page-vocab .lg-glass .quiz-option.is-answer {
-  border-color: rgb(61 122 88 / 0.55);
-  background-color: rgb(214 235 222 / calc(0.76 * var(--glass-fill-k, 1)));
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6);
+  border-color: rgb(47 106 74 / 0.72);
+  background-color: rgb(204 232 214 / calc(0.42 + 0.3 * var(--glass-fill-k, 1)));
+  box-shadow:
+    inset 0 0 0 1px rgb(47 106 74 / 0.36),
+    inset 0 1px 0 rgb(255 255 255 / 0.62);
 }
 
 .page-vocab .lg-glass .quiz-option.is-wrong {
-  border-color: rgb(182 74 59 / 0.55);
-  background-color: rgb(247 226 221 / calc(0.8 * (0.5 + 0.5 * var(--glass-fill-k, 1))));
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6);
+  border-color: rgb(182 74 59 / 0.72);
+  background-color: rgb(247 216 209 / calc(0.42 + 0.32 * var(--glass-fill-k, 1)));
+  box-shadow:
+    inset 0 0 0 1px rgb(182 74 59 / 0.32),
+    inset 0 1px 0 rgb(255 255 255 / 0.6);
+}
+
+.page-vocab .lg-glass .quiz-option.is-answer > svg {
+  color: #2f6a4a;
+}
+
+.page-vocab .lg-glass .quiz-option.is-wrong > svg {
+  color: #a33d30;
 }
 
 .page-vocab .lg-glass .quiz-feedback {
-  border-color: rgb(255 255 255 / 0.55);
-  background-color: rgb(255 255 255 / calc(0.28 * var(--glass-fill-k, 1)));
+  border-color: rgb(255 255 255 / 0.6);
+  background-color: rgb(255 255 255 / calc(0.12 + 0.3 * var(--glass-fill-k, 1)));
+  color: var(--ink-2);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55);
 }
 
 .page-vocab .lg-glass .quiz-feedback.is-ok {
-  border-color: rgb(61 122 88 / 0.26);
-  background-color: rgb(214 235 222 / calc(0.55 * var(--glass-fill-k, 1)));
+  border-color: rgb(47 106 74 / 0.34);
+  background-color: rgb(206 232 215 / calc(0.42 + 0.3 * var(--glass-fill-k, 1)));
 }
 
 .page-vocab .lg-glass .quiz-feedback.is-bad {
-  border-color: rgb(182 74 59 / 0.26);
-  background-color: rgb(247 226 221 / calc(0.6 * var(--glass-fill-k, 1)));
+  border-color: rgb(182 74 59 / 0.34);
+  background-color: rgb(247 216 209 / calc(0.42 + 0.32 * var(--glass-fill-k, 1)));
 }
 
-.page-vocab .lg-glass .quiz-missed {
-  padding: 10px;
-  border: 1px solid rgb(255 255 255 / 0.45);
-  border-radius: 16px;
-  background-color: rgb(255 255 255 / calc(0.22 * var(--glass-fill-k, 1)));
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45);
+.page-vocab .lg-glass .quiz-feedback-word {
+  color: var(--ink-2);
 }
 
-.page-vocab .lg-glass .quiz-missed-item {
-  border: 1px solid rgb(255 255 255 / 0.55);
-  background-color: rgb(255 255 255 / calc(0.38 * var(--glass-fill-k, 1)));
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6);
+/* ---------- quiz: result ---------- */
+
+.page-vocab .lg-glass .quiz-result-score > span,
+.page-vocab .lg-glass .quiz-result-score small {
+  color: var(--ink-2);
+}
+
+.page-vocab .lg-glass .quiz-result-note {
+  color: var(--ink-2);
 }
 
 .page-vocab .lg-glass .quiz-result-icon {
-  border: 1px solid rgb(255 255 255 / 0.62);
+  border: 1px solid rgb(255 255 255 / 0.7);
   background: linear-gradient(
     160deg,
-    rgb(255 244 214 / calc(0.8 * (0.5 + 0.5 * var(--glass-fill-k, 1)))),
-    rgb(243 232 200 / calc(0.58 * var(--glass-fill-k, 1)))
+    rgb(255 244 214 / calc(0.42 + 0.3 * var(--glass-fill-k, 1))),
+    rgb(243 229 190 / calc(0.3 + 0.3 * var(--glass-fill-k, 1)))
   );
   color: var(--gold-strong);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.72),
     0 12px 24px -16px rgb(139 103 31 / 0.36);
+}
+
+.page-vocab .lg-glass .quiz-missed {
+  padding: 10px;
+  border: 1px solid rgb(255 255 255 / 0.42);
+  border-radius: 16px;
+  background-color: rgb(255 255 255 / calc(0.04 + 0.14 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35);
+}
+
+.page-vocab .lg-glass .quiz-missed-item {
+  border: 1px solid rgb(255 255 255 / 0.62);
+  background-color: rgb(255 255 255 / calc(0.1 + 0.32 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.62);
+}
+
+.page-vocab .lg-glass .quiz-missed-item span {
+  color: var(--ink-3);
+}
+
+.page-vocab .lg-glass .quiz-missed-item p {
+  color: var(--ink-2);
+}
+
+.page-vocab .lg-glass .quiz-result-actions .btn-outline {
+  border-color: rgb(255 255 255 / 0.7);
+  background-color: rgb(255 255 255 / calc(0.12 + 0.42 * var(--glass-fill-k, 1)));
+  color: var(--ink);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 10px 22px -16px rgb(15 40 32 / 0.42);
+}
+
+.page-vocab .lg-glass .quiz-result-actions .btn-outline:hover {
+  border-color: rgb(255 255 255 / 0.92);
+  background-color: rgb(255 255 255 / calc(0.24 + 0.42 * var(--glass-fill-k, 1)));
+  color: var(--ink);
+}
+
+/* ---------- links & the "waiting for a flip" footer ---------- */
+
+.page-vocab .lg-glass .text-link {
+  color: var(--ink-2);
+}
+
+.page-vocab .lg-glass .text-link:hover {
+  color: var(--orange-strong);
+}
+
+.page-vocab .lg-glass .flash-position,
+.page-vocab .lg-glass .flash-tip,
+.page-vocab .lg-glass .flash-wait {
+  color: var(--ink-2);
 }
 
 /* ---------- responsive tweaks for the glass inner sheets ---------- */

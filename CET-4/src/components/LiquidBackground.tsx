@@ -1,19 +1,28 @@
+import wallpaper from '../assets/wallpaper.svg';
+
 /**
  * The wall of colour behind the workbench.
  *
  * Liquid Glass is mostly what it does to what is behind it, so the page needs
- * something worth bending. This fixed layer of soft blobs is what the glass
- * panels refract and frost; Chromium bends the live page behind them, other
- * browsers keep the frost and the lit rim.
+ * something worth bending. The wallpaper is a crisp, detailed picture: marked
+ * It is marked as `data-glisse-backdrop`: Glisse reads the picture's pixels
+ * once and draws each glass face as a lens over that texture. That is far
+ * cheaper than filtering the whole live page behind every large panel, it
+ * behaves the same in every browser with WebGL2, and it lets large panels
+ * bend the picture regardless of their area (Glisse's small-glass cap is
+ * lifted too, see scripts/patch-glisse.mjs). The CSS gradient underneath is
+ * the fallback while the picture loads.
  */
 export function LiquidBackground() {
   return (
     <div className="liquid-bg" aria-hidden="true">
-      <span className="liquid-bg__blob liquid-bg__blob--peach" />
-      <span className="liquid-bg__blob liquid-bg__blob--lilac" />
-      <span className="liquid-bg__blob liquid-bg__blob--mint" />
-      <span className="liquid-bg__blob liquid-bg__blob--sky" />
-      <span className="liquid-bg__blob liquid-bg__blob--rose" />
+      <img
+        className="liquid-bg__image"
+        src={wallpaper}
+        alt=""
+        data-glisse-backdrop=""
+        draggable={false}
+      />
       <span className="liquid-bg__gloss" />
     </div>
   );

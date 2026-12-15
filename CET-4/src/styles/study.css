@@ -1143,7 +1143,6 @@
   border-radius: 24px;
   background: rgba(253, 251, 245, 0.82);
   box-shadow: var(--shadow-card);
-  backdrop-filter: blur(8px);
 }
 
 .question-panel-head {
@@ -2089,7 +2088,7 @@
 }
 
 .lg-glass.listening-row-glass {
-  --lg-blur: 20px;
+  --lg-blur: calc(20px * var(--glass-blur-k, 1));
   display: grid;
   flex: 1;
   min-width: 0;
@@ -2105,8 +2104,6 @@
     inset 0 0 0 0.5px rgb(255 255 255 / 0.55),
     inset 0 1px 0 rgb(255 255 255 / 0.55),
     0 20px 44px -32px rgb(10 36 28 / 0.4);
-  -webkit-backdrop-filter: blur(var(--lg-blur)) var(--lg-filter, var(--lg-finish));
-  backdrop-filter: blur(var(--lg-blur)) var(--lg-filter, var(--lg-finish));
   transition: background-color 0.22s ease, box-shadow 0.22s ease;
 }
 
@@ -2142,7 +2139,7 @@
 }
 
 .lg-glass.reading-card-glass {
-  --lg-blur: 20px;
+  --lg-blur: calc(20px * var(--glass-blur-k, 1));
   display: flex;
   flex: 1;
   min-width: 0;
@@ -2157,8 +2154,6 @@
     inset 0 0 0 0.5px rgb(255 255 255 / 0.55),
     inset 0 1px 0 rgb(255 255 255 / 0.55),
     0 20px 44px -32px rgb(10 36 28 / 0.4);
-  -webkit-backdrop-filter: blur(var(--lg-blur)) var(--lg-filter, var(--lg-finish));
-  backdrop-filter: blur(var(--lg-blur)) var(--lg-filter, var(--lg-finish));
   transition: background-color 0.22s ease, box-shadow 0.22s ease;
 }
 
@@ -2189,8 +2184,6 @@
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.65),
     0 10px 22px -18px rgb(15 40 32 / 0.4);
-  -webkit-backdrop-filter: blur(16px) saturate(1.5);
-  backdrop-filter: blur(16px) saturate(1.5);
 }
 
 .back-link {
@@ -2221,8 +2214,6 @@
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.18),
     0 12px 22px -18px rgb(8 28 22 / 0.7);
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
-  backdrop-filter: blur(16px) saturate(1.4);
 }
 
 /* Writing / translation prompt switcher: frosted idle tabs, dark
@@ -2238,8 +2229,6 @@
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.6),
     0 12px 24px -22px rgb(15 40 32 / 0.45);
-  -webkit-backdrop-filter: blur(16px) saturate(1.5);
-  backdrop-filter: blur(16px) saturate(1.5);
 }
 
 .prompt-tab:hover:not(.is-active) {
@@ -2262,8 +2251,6 @@
     inset 0 1px 0 rgb(255 255 255 / 0.22),
     inset 0 0 0 0.5px rgb(255 255 255 / 0.06),
     0 16px 28px -18px rgb(8 28 22 / 0.72);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
-  backdrop-filter: blur(18px) saturate(1.4);
 }
 
 .speech-note {
@@ -2272,8 +2259,6 @@
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.6),
     0 12px 26px -24px rgb(120 90 30 / 0.4);
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
-  backdrop-filter: blur(16px) saturate(1.4);
   color: #74531a;
 }
 
@@ -2283,8 +2268,6 @@
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.55),
     0 14px 28px -24px rgb(15 40 32 / 0.38);
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
-  backdrop-filter: blur(16px) saturate(1.4);
 }
 
 .listen-tip-label {
@@ -2427,8 +2410,6 @@
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.2),
     0 8px 18px -14px rgb(0 0 0 / 0.5);
-  -webkit-backdrop-filter: blur(14px) saturate(1.4);
-  backdrop-filter: blur(14px) saturate(1.4);
   color: #f4f8f4;
 }
 
@@ -2855,4 +2836,445 @@
     top: 18px;
     bottom: 18px;
   }
+}
+
+/* =========================================================
+   LIQUID GLASS — legibility pass for the four study pages
+   ---------------------------------------------------------
+   The crisp wallpaper is high-chroma and the ultra level leaves
+   the shared fills close to clear. These page-scoped rules give
+   the text-dense sheets a comfortable body (about half white at
+   ultra, rising with the user's level) and a little blur, so
+   small copy stays readable while the wallpaper still shows
+   through and bends at the bevels. Inner rows, chips and cards
+   drop their milky fills and are drawn by their glass rims.
+   ========================================================= */
+
+.page-listening,
+.page-reading,
+.page-writing,
+.page-translation {
+  /* alpha floors: .532 ultra, .58 clear, .70 standard, .83 dense */
+  --study-body: calc(0.46 + 0.24 * var(--glass-fill-k, 1));
+  /* lighter strips/lists: .432 ultra, .48 clear, .60 standard, .73 dense */
+  --study-body-soft: calc(0.36 + 0.24 * var(--glass-fill-k, 1));
+  /* 6.96px ultra, 8.4px clear, 10.4px standard, 13.2px dense */
+  --study-blur: calc(6px + 8px * var(--glass-blur-k, 1));
+  /* 5.84px ultra, 7.1px clear, 8.85px standard, 11.3px dense */
+  --study-blur-soft: calc(5px + 7px * var(--glass-blur-k, 1));
+}
+
+/* ---------------------------------------------------------
+   Text-dense sheets: reading paper, question panels, prompts,
+   editor, sample essays and the listening transcript
+   --------------------------------------------------------- */
+
+.page-reading .lg-glass.read-paper,
+.page-reading .lg-glass.read-question-panel,
+.page-listening .lg-glass.listen-transcript,
+.page-listening .lg-glass.listen-questions,
+.page-writing .lg-glass.write-prompt-card,
+.page-writing .lg-glass.write-editor-card,
+.page-writing .lg-glass.sample-card,
+.page-translation .lg-glass.write-prompt-card,
+.page-translation .lg-glass.write-editor-card,
+.page-translation .lg-glass.sample-card {
+  --lg-glass: rgb(255 252 247 / var(--study-body));
+  --lg-blur: var(--study-blur);
+}
+
+.page-writing .lg-glass.sample-card {
+  --lg-glass: rgb(255 250 240 / var(--study-body));
+}
+
+.page-writing .lg-glass.sample-card--reference,
+.page-translation .lg-glass.sample-card--reference {
+  --lg-glass: rgb(246 251 255 / var(--study-body));
+}
+
+/* ---------------------------------------------------------
+   List rows, reading cards and the floating tip strips sit
+   beside the sheets, so they take the lighter body only.
+   --------------------------------------------------------- */
+
+.page-listening .lg-glass.listening-row-glass {
+  --lg-blur: var(--study-blur-soft);
+  background-color: rgb(255 252 247 / var(--study-body-soft));
+}
+
+.page-listening .listening-row.is-done .lg-glass.listening-row-glass {
+  background-color: rgb(243 251 246 / var(--study-body-soft));
+}
+
+.page-listening .listening-row:hover .lg-glass.listening-row-glass {
+  background-color: rgb(255 253 250 / calc(var(--study-body-soft) + 0.12));
+}
+
+.page-reading .lg-glass.reading-card-glass {
+  --lg-blur: var(--study-blur-soft);
+  background-color: rgb(255 246 238 / var(--study-body-soft));
+}
+
+.page-reading .reading-card--1 .lg-glass.reading-card-glass {
+  background-color: rgb(232 247 238 / var(--study-body-soft));
+}
+
+.page-reading .reading-card--2 .lg-glass.reading-card-glass {
+  background-color: rgb(255 248 229 / var(--study-body-soft));
+}
+
+.page-reading .lg-glass.reading-tips {
+  --lg-glass: rgb(255 252 247 / var(--study-body-soft));
+  --lg-blur: var(--study-blur-soft);
+}
+
+.page-listening .listen-player-tip {
+  background: rgb(255 253 249 / var(--study-body-soft));
+}
+
+.page-listening .listen-player-tip p {
+  color: #2f443a;
+}
+
+/* The warning-ish speech note keeps its warm tint, with more body. */
+.page-listening .speech-note {
+  background: rgb(252 240 211 / calc(0.6 + 0.16 * var(--glass-fill-k, 1)));
+  color: #684a14;
+}
+
+/* ---------------------------------------------------------
+   Dark player and method panels: slightly deeper glass so the
+   10-12px labels stay quiet against the bright part of the wall.
+   --------------------------------------------------------- */
+
+.page-listening .lg-glass.listen-method,
+.page-listening .lg-glass.listen-player {
+  --lg-glass: rgb(15 42 34 / calc(0.78 * var(--glass-dark-k, 1)));
+  --lg-blur: calc(7px + 10px * var(--glass-blur-k, 1));
+}
+
+/* ---------------------------------------------------------
+   Floating pills and prompt tabs that sit straight on the wall
+   --------------------------------------------------------- */
+
+.back-link {
+  background: rgb(255 255 255 / calc(0.32 + 0.2 * var(--glass-fill-k, 1)));
+  color: var(--ink-3);
+}
+
+.back-link:hover {
+  background: rgb(255 255 255 / calc(0.44 + 0.2 * var(--glass-fill-k, 1)));
+}
+
+.timer-pill {
+  background: rgb(255 255 255 / calc(0.3 + 0.2 * var(--glass-fill-k, 1)));
+  color: var(--ink-3);
+}
+
+.best-pill {
+  background: rgb(248 234 194 / calc(0.6 + 0.16 * var(--glass-fill-k, 1)));
+  color: #62490f;
+}
+
+.prompt-tab {
+  background-color: rgb(255 252 247 / calc(0.32 + 0.24 * var(--glass-fill-k, 1)));
+}
+
+.prompt-tab:hover:not(.is-active) {
+  background-color: rgb(255 253 250 / calc(0.46 + 0.24 * var(--glass-fill-k, 1)));
+}
+
+.prompt-tab:not(.is-active) .prompt-tab-copy small {
+  color: var(--ink-3);
+}
+
+/* ---------------------------------------------------------
+   Inner rows, options, chips and keyword tiles: clear outlines.
+   They live on the tinted sheets above, so their own fills only
+   add a faint film instead of stacking into opaque cards.
+   --------------------------------------------------------- */
+
+.lg-glass .question-card {
+  border: 0.5px solid rgb(255 255 255 / 0.64);
+  background-color: rgb(255 255 255 / calc(0.1 * var(--glass-fill-k, 1)));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    0 10px 24px -26px rgb(10 36 28 / 0.35);
+}
+
+.lg-glass .option-btn {
+  border: 0.5px solid rgb(255 255 255 / 0.68);
+  background-color: rgb(255 255 255 / calc(0.1 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.42);
+  color: var(--text);
+}
+
+.lg-glass .option-btn:hover:not(:disabled):not(.is-selected) {
+  border-color: rgb(255 255 255 / 0.95);
+  background-color: rgb(255 255 255 / calc(0.42 * (0.5 + 0.5 * var(--glass-fill-k, 1))));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 8px 16px -16px rgb(10 36 28 / 0.45);
+}
+
+.lg-glass .option-btn .option-letter {
+  border: 0.5px solid rgb(255 255 255 / 0.72);
+  background-color: rgb(255 255 255 / calc(0.32 * (0.5 + 0.5 * var(--glass-fill-k, 1))));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6);
+  color: var(--ink-3);
+}
+
+.lg-glass .read-keywords,
+.lg-glass .write-expressions {
+  border-color: rgb(255 255 255 / 0.56);
+  background-color: rgb(255 255 255 / calc(0.08 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.42);
+}
+
+.lg-glass .keyword-item {
+  border: 0.5px solid rgb(255 255 255 / 0.56);
+  background: rgb(255 255 255 / calc(0.1 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.42);
+}
+
+.lg-glass.write-prompt-card .write-direction,
+.lg-glass.write-prompt-card .trans-source p {
+  border: 0.5px solid rgb(255 255 255 / 0.58);
+  background-color: rgb(255 255 255 / calc(0.1 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.42);
+}
+
+.lg-glass.write-prompt-card .write-outline li::before {
+  border: 0.5px solid rgb(255 255 255 / 0.64);
+  background: rgb(255 255 255 / calc(0.1 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.42);
+}
+
+.lg-glass.reading-card-glass .reading-card-keywords span {
+  border: 0.5px solid rgb(255 255 255 / 0.56);
+  background: rgb(255 255 255 / calc(0.1 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.42);
+}
+
+.lg-glass.reading-tips .reading-tip-icon {
+  border: 0.5px solid rgb(255 255 255 / 0.7);
+  background: rgb(255 255 255 / calc(0.1 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
+}
+
+/* ---------------------------------------------------------
+   Semantic states keep their colour, with enough strength to read
+   through the new tinted sheet.
+   --------------------------------------------------------- */
+
+.lg-glass .question-card.is-correct {
+  border-color: rgb(61 122 88 / 0.42);
+  background-color: rgb(210 236 221 / calc(0.5 + 0.16 * var(--glass-fill-k, 1)));
+}
+
+.lg-glass .question-card.is-wrong {
+  border-color: rgb(182 74 59 / 0.4);
+  background-color: rgb(250 228 221 / calc(0.5 + 0.16 * var(--glass-fill-k, 1)));
+}
+
+.lg-glass .option-btn.is-selected {
+  border-color: rgb(23 54 44 / 0.72);
+  background-color: rgb(255 255 255 / calc(0.56 + 0.28 * var(--glass-fill-k, 1)));
+  box-shadow:
+    inset 0 0 0 1px rgb(23 54 44 / 0.72),
+    inset 0 1px 0 rgb(255 255 255 / 0.85),
+    0 10px 18px -16px rgb(8 28 22 / 0.5);
+}
+
+.lg-glass .option-btn.is-selected .option-letter {
+  border-color: transparent;
+  background-color: var(--ink);
+  box-shadow: none;
+  color: var(--cream);
+}
+
+.lg-glass .option-btn.is-answer {
+  border-color: rgb(61 122 88 / 0.62);
+  background-color: rgb(205 234 216 / calc(0.5 + 0.16 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55);
+}
+
+.lg-glass .option-btn.is-answer .option-letter {
+  border-color: transparent;
+  background-color: var(--success);
+  box-shadow: 0 4px 10px -6px rgb(61 122 88 / 0.6);
+  color: #fff;
+}
+
+.lg-glass .option-btn.is-wrong {
+  border-color: rgb(182 74 59 / 0.62);
+  background-color: rgb(247 219 211 / calc(0.5 + 0.16 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
+}
+
+.lg-glass .option-btn.is-wrong .option-letter {
+  border-color: transparent;
+  background-color: var(--red);
+  box-shadow: 0 4px 10px -6px rgb(150 50 36 / 0.55);
+  color: #fff;
+}
+
+.lg-glass .question-explanation {
+  border: 0.5px dashed rgb(255 255 255 / 0.7);
+  background-color: rgb(255 255 255 / calc(0.12 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35);
+  color: #2f453a;
+}
+
+.lg-glass .explanation-tag.is-ok {
+  background: rgb(199 230 211 / calc(0.6 + 0.22 * var(--glass-fill-k, 1)));
+  color: #214d34;
+}
+
+.lg-glass .explanation-tag.is-bad {
+  background: rgb(246 215 207 / calc(0.6 + 0.22 * var(--glass-fill-k, 1)));
+  color: #843524;
+}
+
+.lg-glass .result-banner {
+  border: 0.5px solid rgb(255 255 255 / 0.68);
+  background-color: rgb(208 235 219 / calc(0.56 + 0.22 * var(--glass-fill-k, 1)));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    0 12px 26px -24px rgb(30 80 55 / 0.45);
+}
+
+.lg-glass .result-banner.is-good {
+  border-color: rgb(255 255 255 / 0.68);
+  background-color: rgb(212 237 222 / calc(0.56 + 0.22 * var(--glass-fill-k, 1)));
+}
+
+.lg-glass .result-banner.is-perfect {
+  border-color: rgb(255 255 255 / 0.7);
+  background-color: rgb(249 231 188 / calc(0.6 + 0.22 * var(--glass-fill-k, 1)));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.65),
+    0 12px 26px -24px rgb(120 88 28 / 0.4);
+}
+
+.lg-glass .result-banner-icon {
+  border: 0.5px solid rgb(255 255 255 / 0.75);
+  background: rgb(255 255 255 / calc(0.5 + 0.2 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7);
+}
+
+.lg-glass .result-banner p {
+  color: #32483d;
+}
+
+.lg-glass .done-badge,
+.lg-glass.reading-card-glass .best-score {
+  border: 0.5px solid rgb(255 255 255 / 0.6);
+  background: rgb(202 231 213 / calc(0.58 + 0.22 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55);
+  color: #28583c;
+}
+
+.lg-glass .done-banner {
+  border: 0.5px solid rgb(255 255 255 / 0.6);
+  background-color: rgb(204 233 216 / calc(0.58 + 0.22 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55);
+  color: #28583c;
+}
+
+/* Transcript rows and speaker chips */
+
+.lg-glass.listen-transcript .script-line:hover {
+  background: rgb(255 255 255 / calc(0.24 + 0.14 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.6);
+}
+
+.lg-glass.listen-transcript .script-line.is-active {
+  background: rgb(255 245 236 / calc(0.55 + 0.25 * var(--glass-fill-k, 1)));
+  box-shadow:
+    inset 2px 0 0 var(--orange),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.75),
+    inset 0 1px 0 rgb(255 255 255 / 0.65);
+}
+
+.lg-glass.listen-transcript .speaker-badge {
+  border: 0.5px solid rgb(255 255 255 / 0.6);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55);
+}
+
+.lg-glass.listen-transcript .speaker-badge--narrator {
+  background: rgb(246 240 228 / calc(0.62 + 0.22 * var(--glass-fill-k, 1)));
+  color: #5a4832;
+}
+
+.lg-glass.listen-transcript .speaker-badge--man {
+  background: rgb(214 232 240 / calc(0.62 + 0.22 * var(--glass-fill-k, 1)));
+  color: #2c4d61;
+}
+
+.lg-glass.listen-transcript .speaker-badge--woman {
+  background: rgb(250 223 207 / calc(0.62 + 0.22 * var(--glass-fill-k, 1)));
+  color: #8b3a1c;
+}
+
+.lg-glass.listen-transcript .script-play {
+  border: 0.5px solid rgb(255 255 255 / 0.76);
+  background: rgb(255 255 255 / calc(0.36 + 0.22 * var(--glass-fill-k, 1)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.65);
+  color: var(--ink-3);
+  opacity: 0.85;
+}
+
+.lg-glass.listen-transcript .script-play:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    0 8px 16px -10px rgb(8 28 22 / 0.6);
+  color: #fff;
+  opacity: 1;
+}
+
+/* Word meter, sample word count and the prompt-card chips */
+
+.lg-glass .word-count {
+  border: 0.5px solid rgb(255 255 255 / 0.62);
+  background-color: rgb(255 255 255 / calc(0.3 * (0.5 + 0.5 * var(--glass-fill-k, 1))));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
+  color: var(--muted);
+}
+
+.lg-glass .word-count.is-good {
+  border-color: rgb(255 255 255 / 0.64);
+  background-color: rgb(203 232 214 / calc(0.58 + 0.22 * var(--glass-fill-k, 1)));
+}
+
+.lg-glass .word-count.is-good strong {
+  color: #28583c;
+}
+
+.lg-glass .word-count.is-ok {
+  border-color: rgb(255 255 255 / 0.64);
+  background-color: rgb(247 232 188 / calc(0.6 + 0.22 * var(--glass-fill-k, 1)));
+}
+
+.lg-glass .word-count.is-ok strong {
+  color: #75570f;
+}
+
+.lg-glass .sample-wordcount {
+  border: 0.5px solid rgb(255 255 255 / 0.62);
+  background: rgb(255 255 255 / calc(0.3 * (0.5 + 0.5 * var(--glass-fill-k, 1))));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
+  color: var(--ink-3);
+}
+
+/* A hint of extra contrast for the writing surfaces' secondary copy. */
+.lg-glass .write-textarea::placeholder {
+  color: #4d5d53;
+}
+
+.lg-glass .write-autosave,
+.lg-glass .word-goal {
+  color: #3a4d43;
 }

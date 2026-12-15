@@ -8,13 +8,15 @@
 
 ## 🧊 液态玻璃界面（预览）
 
-这一版界面整体换成了 [Glisse](https://github.com/0kzh/glisse) 的 Liquid Glass 材质：固定的晨光色背景上，侧边栏、顶栏、卡片、弹窗、Toast 和主要面板都是会磨砂、折射并带边缘高光的玻璃；侧边栏、倒计时、听力播放器和报告中的深色卡使用深色玻璃，词汇闪卡、题目、按钮、输入框等内部元素以半透明玻璃层叠在面板上。今日清单、词汇/自测/技能/目标进度等进度条换成了 Glisse 的 `Progress` 组件。
+这一版界面用 [Glisse](https://github.com/0kzh/glisse) 的 Liquid Glass 材质重做：壁纸是一张细节清晰的晨光渐变插画（`src/assets/wallpaper.svg`：太阳、飘带、圆圈、点阵与细网格），侧边栏、顶栏、卡片、弹窗和主要面板会把这张壁纸在边缘处真实折射、分色并带受光高光——不只是背景模糊。默认「全透」下模糊几乎关闭，壁纸的颜色和图案直接透过玻璃并被边缘扭曲；文字密集的面板（阅读正文、写作稿纸、题目等）保留稍多一点的染色和模糊以保证阅读。今日清单、词汇/自测/技能/目标进度等进度条换成了 Glisse 的 `Progress` 组件。
 
 - 使用库：`glisse@1.0.2`（MIT）。界面由 `Glass` / `Progress` 组件与 `src/styles/glass.css` 主题层组成。
-- **四档通透度**：默认「全透」，几乎去掉玻璃染色，只留磨砂、折射与边缘光；可在「学习设置 → 玻璃通透度」切换 **全透 / 清透 / 标准 / 浓郁**，点选即时预览、保存后记住，清空学习进度时也会保留。设置通过 `data-glass` 与 `--glass-fill-k` / `--glass-dark-k` 实时作用于整页玻璃。
-- 浏览器：Chromium（Edge / Chrome）会折射实时页面；Safari / Firefox 保留磨砂与边缘高光（这是 Glisse 在未标记 backdrop 时的行为）。
-- `prefers-reduced-motion` 下背景色块不漂移；页面固定为浅色主题，与应用原来的墨绿、晨光橙配色保持一致。
-- 离线版已同步重新构建，包含全部玻璃样式。
+- **去掉面积限制、改用纹理折射**：Glisse 默认对超过 80,000 px² 的玻璃只磨砂、不折射；`scripts/patch-glisse.mjs` 在 `npm install` 的 `postinstall` 中把 dist 里的 `VAST` 上限提到 1e9（幂等，只改 node_modules 中的 Glisse）。壁纸 `<img>` 标记了 `data-glisse-backdrop` 并覆盖整份文档：Glisse 读取一次壁纸像素，把每一块玻璃都画成罩在这张纹理上的镜头（WebGL2），因此大面板也会真实弯折；不再对整页做实时 backdrop SVG 过滤，内部按钮、输入框也去掉了背景模糊，性能明显更好。需要 WebGL2，否则退回染色 + 受光边缘。
+- **四档通透度**：默认「全透」；在「学习设置 → 玻璃通透度」切换 **全透 / 清透 / 标准 / 浓郁**，点选即时预览、保存后记住，清空学习进度时也会保留。每一档同时控制玻璃染色、深色玻璃浓度和模糊量（`data-glass` + `--glass-fill-k` / `--glass-dark-k` / `--glass-blur-k`）。
+- **指针反馈**：`src/lib/liquidHover.ts` 让按钮、标签、选项、列表行等随鼠标被“拉”向指针、轻微放大并带弹簧回位；卡片玻璃用 Glisse 的 `interactive` 做按下弹簧和拉伸。`prefers-reduced-motion` 下自动关闭。
+- 性能：壁纸折射由 Glisse 的 WebGL 画布绘制，已移除全页 `backdrop-filter` 模糊层和背景动画。机器较慢时可在设置里切到「清透/标准」，或在根元素设 `data-glisse-refraction="off"` 关闭折射（保留染色和受光边缘）。
+- `prefers-reduced-motion` 下指针磁吸与缩放关闭；页面固定为浅色主题，与应用原来的墨绿、晨光橙配色保持一致。
+- 离线版已同步重新构建，包含壁纸与全部玻璃样式。
 
 ## ⚡ 离线双击版（本机日常使用，推荐）
 
@@ -24,7 +26,7 @@
 CET-4/离线版/index.html
 ```
 
-这个文件把页面、脚本、样式和字体全部内联在一起（约 1.05 MB），不需要 Node、不需要联网、不需要启动任何服务；用 Microsoft Edge 或 Chrome 打开即可。已在无头 Edge 中以 `file://` 实测：**19 / 19 项通过、0 外网请求、0 控制台错误**，包含路由、字体、闪卡、进度持久化、导出 JSON 与语音播放。
+这个文件把页面、脚本、样式和字体全部内联在一起（约 1.07 MB），不需要 Node、不需要联网、不需要启动任何服务；用 Microsoft Edge 或 Chrome 打开即可。已在无头 Edge 中以 `file://` 实测：**19 / 19 项通过、0 外网请求、0 控制台错误**，包含路由、字体、闪卡、进度持久化、导出 JSON 与语音播放。
 
 - ⚠️ 请点 **`离线版/index.html`**，不要点项目根目录的 `CET-4/index.html`：根目录那个是 Vite 开发入口，直接双击会加载不到 TS/JSX 模块，必须配合 `npm run dev`。
 - 学习记录仍保存在当前浏览器的 `localStorage` 中，`file://` 下**按文件位置区分**：请固定这个文件夹的位置，不要随意移动或重命名；换浏览器/清站点数据会读不到旧进度，可先在「学习报告 → 导出记录」备份 JSON。
@@ -82,10 +84,11 @@ node scripts/quiz-check.mjs  # 自测近义干扰模拟（4,000 套，检查选�
 
 **「晨读」= 液态玻璃里的晨光书桌。** 保留纸张感的字号与墨绿、晨光橙配色，并把它放进一层真正会折射的玻璃里：
 
-- **玻璃材质**：整页固定一层晨光色背景（桃橙、淡紫、薄荷与天蓝色块缓慢漂移），侧边栏、顶栏、卡片、弹窗与主要面板由 [Glisse](https://github.com/0kzh/glisse) 的 `Glass` 材质构成，会磨砂、折射背景并带一圈受光边缘；侧边栏、倒计时、听力播放器和深色报告卡使用深色玻璃，保留原来的墨绿身份与浅色文字。
+- **玻璃材质**：整页铺一张晨光渐变壁纸（桃橙、淡紫、薄荷与天蓝的飘带、太阳、圆圈和点阵），侧边栏、顶栏、卡片、弹窗与主要面板由 [Glisse](https://github.com/0kzh/glisse) 的 `Glass` 材质构成，在边缘真实折射、分色并带受光高光；侧边栏、倒计时、听力播放器和深色报告卡使用深色玻璃，保留原来的墨绿身份与浅色文字。
 - **字体搭配**：英文标题/单词/数字使用可变衬线 **Fraunces**（自带编辑感与一点复古），界面中文使用 **Manrope + 微软雅黑** 系统字体，全部字体随构建本地打包，不依赖外网。
 - **编辑式排版**：大号问候、斜体英文点题、超大的倒计时数字、衬线大词、手写感引号与印章、每日一词的暖色玻璃卡片。
-- **配色与层次**：`--lg-*` 主题变量覆盖玻璃填色、强调色、边缘高光与背景模糊；内部列表、题目、选项、标签等用半透明玻璃层叠，不额外嵌套玻璃面板。通透度有四档，默认「全透」，可在学习设置里调整。
+- **配色与层次**：`--lg-*` 主题变量覆盖玻璃填色、强调色、边缘高光与背景模糊；内部列表、题目、选项、标签等用透明玻璃轮廓层叠，不额外嵌套玻璃面板。通透度有四档，默认「全透」，同时调节染色与模糊。
+- **液态交互**：按钮、标签、选项、列表行会随鼠标被磁吸般拉动、轻微放大后弹簧回位；卡片玻璃按下会拉伸回弹。
 - **细节**：3D 闪卡翻面（背面深绿、只让当前面可点击/可聚焦）、听力播放器波形与逐句高亮、阅读首字下沉、写作衬线稿纸、报告里的手绘感柱状图与徽章、玻璃 Toast 提示。
 - **响应式**：1120px 以下侧边栏收为抽屉，1000px 以下总览改为单列，900px 以下卡片单列 / 表格改卡片式行，360px 起仍保持完整操作。
 - **无障碍与细节**：跳转链接、语义化导航/按钮、可见键盘焦点、弹窗焦点循环与 Esc 关闭、`aria-*` 状态、`prefers-reduced-motion` 降级、Toast 无障碍播报。正文与辅助文字对比度按 WCAG AA 目标调整。
@@ -96,7 +99,8 @@ node scripts/quiz-check.mjs  # 自测近义干扰模拟（4,000 套，检查选�
 ## 🧱 技术栈
 
 - **React 19** + **TypeScript 5.9** + **Vite 8**
-- **glisse 1.0.2** Liquid Glass 材质组件（`Glass`、`Progress`）；**lucide-react** 图标
+- **glisse 1.0.2** Liquid Glass 材质组件（`Glass`、`Progress`）；`scripts/patch-glisse.mjs` 解除其 80,000 px² 的折射面积上限（postinstall 自动执行）
+- **lucide-react** 图标
 - `@fontsource-variable/fraunces`、`@fontsource-variable/manrope` 本地字体
 - 原设计系统（`src/styles/` 下按 base / shell / dashboard / vocab / study / report 分层）+ `glass.css` 玻璃主题层；没有 Tailwind 或 CSS-in-JS
 - 状态：自建 `StudyContext`（React Context + `useState`），`localStorage` 持久化（key：`cet4-morning-desk-v1`）
@@ -110,13 +114,14 @@ node scripts/quiz-check.mjs  # 自测近义干扰模拟（4,000 套，检查选�
 CET-4/
 ├─ public/favicon.svg
 ├─ 离线版/
-│  ├─ index.html            # 离线单文件应用（双击即用，约 1.05 MB）
+│  ├─ index.html            # 离线单文件应用（双击即用，约 1.07 MB）
 │  └─ 使用说明.txt
-├─ scripts/                 # 截图、冒烟、离线构建与验收脚本（开发辅助）
+├─ scripts/                 # 截图、冒烟、离线构建与验收、patch-glisse 等脚本（开发辅助）
 ├─ src/
 │  ├─ components/           # Sidebar / Topbar / Modal / QuestionList / QuizPanel / WeeklyChart / AudioButton / LiquidBackground 等
+│  ├─ assets/               # wallpaper.svg：被玻璃折射的晨光壁纸
 │  ├─ data/                 # 原创学习内容：vocabulary / reading / listening / writing
-│  ├─ lib/                  # 日期、文本/词数、语音合成、自测出题、标签
+│  ├─ lib/                  # 日期、文本/词数、语音合成、自测出题、标签、liquidHover（指针磁吸）
 │  ├─ pages/                # Overview / Vocabulary / Listening / Reading / Writing / Translation / Report
 │  ├─ state/                # StudyContext（学习状态与派生统计）、demo 数据、Toast
 │  ├─ styles/               # 设计系统与页面样式；glass.css 为 Glisse 液态玻璃主题层

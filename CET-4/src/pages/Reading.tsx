@@ -88,7 +88,7 @@ function ReadingList() {
               }`}
               data-testid={`reading-card-${passage.id}`}
             >
-              <Glass variant="regular" className="reading-card-glass">
+              <Glass variant="regular" interactive className="reading-card-glass">
               <div className="reading-card-top">
                 <span className="reading-index">
                   0{index + 1}

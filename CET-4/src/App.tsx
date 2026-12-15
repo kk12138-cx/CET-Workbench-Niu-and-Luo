@@ -4,6 +4,7 @@ import { SettingsModal } from './components/SettingsModal';
 import { Sidebar } from './components/Sidebar';
 import { Topbar } from './components/Topbar';
 import { cancelSpeech } from './lib/speech';
+import { useLiquidHover } from './lib/liquidHover';
 import { useStudy } from './state/StudyContext';
 import { Listening } from './pages/Listening';
 import { Overview } from './pages/Overview';
@@ -48,6 +49,7 @@ function parseHash(): Route {
 
 export default function App() {
   const { state } = useStudy();
+  useLiquidHover();
   const [route, setRoute] = useState<Route>(() => parseHash());
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);

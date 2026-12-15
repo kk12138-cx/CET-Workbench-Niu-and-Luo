@@ -102,7 +102,7 @@ function ListeningList() {
               className={`listening-row ${result ? 'is-done' : ''}`}
               data-testid={`listening-card-${exercise.id}`}
             >
-              <Glass variant="regular" className="listening-row-glass">
+              <Glass variant="regular" interactive className="listening-row-glass">
               <span className="listening-index" aria-hidden>
                 0{index + 1}
               </span>

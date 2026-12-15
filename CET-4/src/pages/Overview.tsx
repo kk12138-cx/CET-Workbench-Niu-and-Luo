@@ -379,7 +379,7 @@ export function Overview({ onOpenSettings }: OverviewProps) {
             className="module-card module-card--vocab"
             data-testid="module-vocab"
           >
-            <Glass variant="regular" className="module-card-glass">
+            <Glass variant="regular" interactive className="module-card-glass">
             <div className="module-top">
               <span className="module-icon">
                 <Library size={20} aria-hidden />
@@ -425,7 +425,7 @@ export function Overview({ onOpenSettings }: OverviewProps) {
             className="module-card module-card--listening"
             data-testid="module-listening"
           >
-            <Glass variant="regular" className="module-card-glass">
+            <Glass variant="regular" interactive className="module-card-glass">
             <div className="module-top">
               <span className="module-icon">
                 <Headphones size={20} aria-hidden />
@@ -471,7 +471,7 @@ export function Overview({ onOpenSettings }: OverviewProps) {
             className="module-card module-card--reading"
             data-testid="module-reading"
           >
-            <Glass variant="regular" className="module-card-glass">
+            <Glass variant="regular" interactive className="module-card-glass">
             <div className="module-top">
               <span className="module-icon">
                 <BookOpen size={20} aria-hidden />
@@ -517,7 +517,7 @@ export function Overview({ onOpenSettings }: OverviewProps) {
             className="module-card module-card--output"
             data-testid="module-output"
           >
-            <Glass variant="regular" className="module-card-glass">
+            <Glass variant="regular" interactive className="module-card-glass">
             <div className="module-top">
               <span className="module-icon">
                 <PenLine size={20} aria-hidden />

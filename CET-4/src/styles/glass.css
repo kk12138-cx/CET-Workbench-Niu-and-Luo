@@ -20,7 +20,11 @@
   --lg-edge: rgb(255 255 255 / 0.55);
   --lg-drop: rgb(16 40 32 / 0.18);
   --lg-rim-shine: 0.5;
-  --lg-blur: 18px;
+  --lg-blur: calc(18px * var(--glass-blur-k, 1));
+  --lg-glass-depth: 0.62;
+  --lg-glass-bend: 2.4;
+  --lg-glass-dispersion: 1.1;
+  --lg-glass-zoom: 1.03;
 
   /* The editorial palette, softened for glass */
   --paper: rgb(255 255 255 / calc(0.42 * var(--glass-fill-k, 1)));
@@ -41,28 +45,38 @@
 /* Four transparency levels. `ultra` is the default: the glass keeps its
    frost, rim light and edges, but drops almost all of its tint. */
 :root {
-  --glass-fill-k: 0.16;
+  --glass-fill-k: 0.3;
   --glass-dark-k: 0.9;
+  --glass-blur-k: 0.12;
 }
 
 :root[data-glass='clear'] {
-  --glass-fill-k: 0.42;
+  --glass-fill-k: 0.5;
   --glass-dark-k: 0.95;
+  --glass-blur-k: 0.3;
 }
 
 :root[data-glass='standard'] {
   --glass-fill-k: 1;
   --glass-dark-k: 1;
+  --glass-blur-k: 0.55;
 }
 
 :root[data-glass='dense'] {
   --glass-fill-k: 1.55;
   --glass-dark-k: 1.1;
+  --glass-blur-k: 0.9;
 }
 
 body {
   background-color: #e8ecf4;
   background-image: none;
+}
+
+/* Glisse's regular variant fixes the frost at 16px; let the transparency
+   level drive it instead (per-surface rules below still take over). */
+.lg-glass[data-variant='regular'] {
+  --lg-blur: calc(16px * var(--glass-blur-k, 1));
 }
 
 /* ------------------------------------------------------------
@@ -79,7 +93,10 @@ body {
 }
 
 .liquid-bg {
-  position: fixed;
+  /* Spans the whole document, so every glass panel — even one below the fold
+     when the page mounts — stands over the marked picture and can be drawn as
+     a lens over it, rather than falling back to a costly live backdrop filter. */
+  position: absolute;
   inset: 0;
   z-index: -1;
   overflow: hidden;
@@ -89,94 +106,6 @@ body {
     radial-gradient(100% 80% at 6% -8%, #f1d6ff 0%, transparent 55%),
     radial-gradient(120% 100% at 48% 112%, #c8f0e3 0%, transparent 62%),
     linear-gradient(160deg, #fdf1e1 0%, #efdef7 46%, #d4e6fb 100%);
-}
-
-.liquid-bg__blob {
-  position: absolute;
-  display: block;
-  border-radius: 50%;
-  filter: blur(44px);
-  opacity: 0.72;
-  animation: liquid-drift 34s ease-in-out infinite alternate;
-}
-
-.liquid-bg__blob--peach {
-  top: -14vw;
-  right: -10vw;
-  width: 46vw;
-  height: 46vw;
-  background: radial-gradient(
-    circle at 36% 36%,
-    #ffd4a3 0%,
-    #ff9364 46%,
-    #ff6f8f 100%
-  );
-  opacity: 0.78;
-  animation-duration: 40s;
-}
-
-.liquid-bg__blob--lilac {
-  top: -16vw;
-  left: 30vw;
-  width: 34vw;
-  height: 34vw;
-  background: radial-gradient(
-    circle at 40% 40%,
-    #ead5ff 0%,
-    #b594ff 55%,
-    #8f7bff 100%
-  );
-  opacity: 0.54;
-  animation-duration: 46s;
-  animation-delay: -8s;
-}
-
-.liquid-bg__blob--mint {
-  bottom: -18vw;
-  left: -12vw;
-  width: 42vw;
-  height: 42vw;
-  background: radial-gradient(
-    circle at 42% 40%,
-    #d9ffe9 0%,
-    #86e5c5 52%,
-    #48cfa5 100%
-  );
-  opacity: 0.62;
-  animation-duration: 38s;
-  animation-delay: -14s;
-}
-
-.liquid-bg__blob--sky {
-  right: -8vw;
-  bottom: -20vw;
-  width: 38vw;
-  height: 38vw;
-  background: radial-gradient(
-    circle at 42% 40%,
-    #e0edff 0%,
-    #96c0ff 55%,
-    #6493f5 100%
-  );
-  opacity: 0.58;
-  animation-duration: 44s;
-  animation-delay: -22s;
-}
-
-.liquid-bg__blob--rose {
-  top: 46vh;
-  left: 48vw;
-  width: 22vw;
-  height: 22vw;
-  background: radial-gradient(
-    circle at 40% 40%,
-    #ffe3ec 0%,
-    #ffa3bd 70%
-  );
-  opacity: 0.38;
-  filter: blur(52px);
-  animation-duration: 30s;
-  animation-delay: -10s;
 }
 
 .liquid-bg__gloss {
@@ -191,19 +120,37 @@ body {
   );
 }
 
-@keyframes liquid-drift {
-  from {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  to {
-    transform: translate3d(-3vw, 2vw, 0) scale(1.06);
+.liquid-bg__image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Pointer response: small controls lean, stretch and follow the pointer with
+   a springy settle (see lib/liquidHover.ts). */
+@media (hover: hover) and (pointer: fine) {
+  .liquid-magnet {
+    transition: transform 420ms cubic-bezier(0.18, 1.35, 0.4, 1) !important;
+    will-change: transform;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .liquid-bg__blob {
-    animation: none;
+  .liquid-magnet {
+    transition: none !important;
   }
+}
+
+/* Links wrapped around interactive glass stay links. */
+.module-card .lg-glass[data-interactive],
+.reading-card .lg-glass[data-interactive],
+.listening-row .lg-glass[data-interactive] {
+  cursor: pointer;
 }
 
 /* ------------------------------------------------------------
@@ -234,9 +181,6 @@ body {
   box-shadow:
     inset 0 0 0 0.5px rgb(255 255 255 / 0.5),
     0 22px 48px -34px rgb(10 36 28 / 0.42);
-  -webkit-backdrop-filter: blur(var(--lg-blur, 3px))
-    var(--lg-filter, var(--lg-finish));
-  backdrop-filter: blur(var(--lg-blur, 3px)) var(--lg-filter, var(--lg-finish));
 }
 
 /* Text-heavy sheets keep a little more of their old body. */
@@ -251,7 +195,7 @@ body {
 .lg-glass.listen-player,
 .lg-glass.metric-card--dark {
   --lg-glass: rgb(17 45 37 / calc(0.66 * var(--glass-dark-k, 1)));
-  --lg-blur: 24px;
+  --lg-blur: calc(24px * var(--glass-blur-k, 1));
   --lg-rim-shine: 0.6;
   background-color: var(--lg-glass);
   background-image: var(--lg-rim, none);
@@ -260,8 +204,6 @@ body {
   box-shadow:
     inset 0 0 0 0.5px rgb(255 255 255 / 0.12),
     0 26px 52px -32px rgb(8 28 22 / 0.72);
-  -webkit-backdrop-filter: blur(var(--lg-blur)) var(--lg-filter, var(--lg-finish));
-  backdrop-filter: blur(var(--lg-blur)) var(--lg-filter, var(--lg-finish));
 }
 
 /* ------------------------------------------------------------
@@ -282,7 +224,7 @@ body {
 .lg-glass.sidebar-glass {
   --lg-glass: rgb(18 44 36 / calc(0.6 * var(--glass-dark-k, 1)));
   --lg-glass-active: rgb(30 62 52 / calc(0.7 * var(--glass-dark-k, 1)));
-  --lg-blur: 26px;
+  --lg-blur: calc(26px * var(--glass-blur-k, 1));
   --lg-rim-shine: 0.55;
   display: flex;
   flex-direction: column;
@@ -306,6 +248,32 @@ body {
 .side-settings {
   background: rgb(255 255 255 / calc(0.06 * var(--glass-fill-k, 1)));
   border-color: rgb(255 255 255 / 0.12);
+}
+
+.nav-group-label {
+  color: rgb(216 231 223 / 0.9);
+}
+
+.side-tagline {
+  color: #c7d8cf;
+}
+
+.side-tagline em {
+  color: #f6cdb0;
+}
+
+.side-quote {
+  color: #c3d5cb;
+}
+
+.side-quote span,
+.side-goal-eyebrow,
+.side-settings small {
+  color: #a9c0b4;
+}
+
+.side-goal-note {
+  color: #c6d7cd;
 }
 
 .nav-link.is-active {
@@ -332,8 +300,6 @@ body {
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.7),
     0 6px 14px -12px rgb(15 40 32 / 0.4);
-  -webkit-backdrop-filter: blur(12px) saturate(1.4);
-  backdrop-filter: blur(12px) saturate(1.4);
 }
 
 .demo-chip {
@@ -364,7 +330,7 @@ body {
 }
 
 .topbar.lg-glass {
-  --lg-blur: 22px;
+  --lg-blur: calc(22px * var(--glass-blur-k, 1));
   top: 12px;
   height: var(--topbar-h);
   margin: 12px 16px 0;
@@ -377,8 +343,6 @@ body {
   box-shadow:
     inset 0 0 0 0.5px rgb(255 255 255 / 0.55),
     0 18px 40px -28px rgb(12 36 28 / 0.4);
-  -webkit-backdrop-filter: blur(var(--lg-blur)) var(--lg-filter, var(--lg-finish));
-  backdrop-filter: blur(var(--lg-blur)) var(--lg-filter, var(--lg-finish));
 }
 
 .app-footer {
@@ -412,8 +376,6 @@ body {
     inset 0 1px 0 rgb(255 255 255 / 0.7),
     inset 0 -1px 0 rgb(255 255 255 / 0.16),
     0 10px 22px -16px rgb(15 40 32 / 0.45);
-  -webkit-backdrop-filter: blur(18px) saturate(1.6);
-  backdrop-filter: blur(18px) saturate(1.6);
 }
 
 .btn:hover:not(:disabled) {
@@ -464,8 +426,6 @@ body {
   background-image: none;
   color: var(--ink-3);
   box-shadow: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
 }
 
 .btn-ghost:hover {
@@ -501,8 +461,6 @@ body {
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.65),
     0 8px 18px -14px rgb(15 40 32 / 0.4);
-  -webkit-backdrop-filter: blur(16px) saturate(1.5);
-  backdrop-filter: blur(16px) saturate(1.5);
 }
 
 .icon-btn:hover {
@@ -516,8 +474,6 @@ body {
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.65),
     0 8px 18px -14px rgb(15 40 32 / 0.4);
-  -webkit-backdrop-filter: blur(16px) saturate(1.5);
-  backdrop-filter: blur(16px) saturate(1.5);
 }
 
 .audio-btn:hover {
@@ -541,8 +497,6 @@ body {
   border-color: transparent;
   background-color: transparent;
   box-shadow: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
 }
 
 .audio-btn.is-speaking {
@@ -560,8 +514,6 @@ body {
   box-shadow:
     inset 0 1px 2px rgb(15 40 32 / 0.08),
     inset 0 0 0 0.5px rgb(15 40 32 / 0.06);
-  -webkit-backdrop-filter: blur(14px) saturate(1.4);
-  backdrop-filter: blur(14px) saturate(1.4);
 }
 
 .text-input:focus {
@@ -649,8 +601,6 @@ body {
   box-shadow:
     inset 0 1px 3px rgb(15 40 32 / 0.08),
     0 10px 24px -24px rgb(15 40 32 / 0.5);
-  -webkit-backdrop-filter: blur(16px) saturate(1.5);
-  backdrop-filter: blur(16px) saturate(1.5);
 }
 
 .filter-group {
@@ -684,8 +634,6 @@ body {
   box-shadow:
     inset 0 1px 2px rgb(15 40 32 / 0.08),
     inset 0 0 0 0.5px rgb(15 40 32 / 0.05);
-  -webkit-backdrop-filter: blur(14px) saturate(1.4);
-  backdrop-filter: blur(14px) saturate(1.4);
 }
 
 .search-field:focus-within {
@@ -711,8 +659,6 @@ body {
 .head-stat {
   border-color: rgb(255 255 255 / 0.5);
   background: rgb(255 255 255 / calc(0.4 * var(--glass-fill-k, 1)));
-  -webkit-backdrop-filter: blur(16px) saturate(1.5);
-  backdrop-filter: blur(16px) saturate(1.5);
 }
 
 .text-link {
@@ -722,15 +668,13 @@ body {
 /* Toasts, on the same dark glass as the sidebar. */
 .lg-glass.toast {
   --lg-glass: rgb(18 44 36 / calc(0.72 * var(--glass-dark-k, 1)));
-  --lg-blur: 22px;
+  --lg-blur: calc(22px * var(--glass-blur-k, 1));
   background-color: var(--lg-glass);
   background-image: var(--lg-rim, none);
   color: #fbf7ed;
   box-shadow:
     inset 0 0 0 0.5px rgb(255 255 255 / 0.14),
     0 22px 46px -20px rgb(8 28 22 / 0.7);
-  -webkit-backdrop-filter: blur(var(--lg-blur)) var(--lg-filter, var(--lg-finish));
-  backdrop-filter: blur(var(--lg-blur)) var(--lg-filter, var(--lg-finish));
 }
 
 .toast--error.lg-glass {
@@ -743,13 +687,13 @@ body {
 
 .modal-backdrop {
   background: rgb(10 26 20 / 0.34);
-  -webkit-backdrop-filter: blur(10px) saturate(1.2);
-  backdrop-filter: blur(10px) saturate(1.2);
 }
 
 .lg-glass.modal-panel {
-  --lg-blur: 26px;
-  background-color: rgb(255 255 255 / calc(0.62 * var(--glass-fill-k, 1)));
+  /* A modal has dense form copy directly over whatever opened it: keep a
+     steady body so it stays legible at every transparency level. */
+  --lg-blur: 16px;
+  background-color: rgb(255 255 255 / 0.6);
   background-image: var(--lg-rim, none);
   border-color: transparent;
   box-shadow:
@@ -802,22 +746,18 @@ body {
 
 .lg-glass.daily-word-card {
   --lg-glass: rgb(255 235 220 / calc(0.48 * var(--glass-fill-k, 1)));
-  --lg-blur: 22px;
+  --lg-blur: calc(22px * var(--glass-blur-k, 1));
   background-color: var(--lg-glass);
   background-image: var(--lg-rim, none);
   border-color: transparent;
   box-shadow:
     inset 0 0 0 0.5px rgb(255 255 255 / 0.5),
     0 22px 48px -34px rgb(120 60 30 / 0.38);
-  -webkit-backdrop-filter: blur(var(--lg-blur)) var(--lg-filter, var(--lg-finish));
-  backdrop-filter: blur(var(--lg-blur)) var(--lg-filter, var(--lg-finish));
 }
 
 .daily-word-example {
   border-color: rgb(255 255 255 / 0.5);
   background: rgb(255 255 255 / calc(0.42 * var(--glass-fill-k, 1)));
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
 }
 
 .daily-word-tag,
@@ -848,7 +788,7 @@ body {
 }
 
 .lg-glass.module-card-glass {
-  --lg-blur: 20px;
+  --lg-blur: calc(20px * var(--glass-blur-k, 1));
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -862,8 +802,6 @@ body {
     inset 0 0 0 0.5px rgb(255 255 255 / 0.5),
     0 20px 44px -32px rgb(10 36 28 / 0.42);
   transition: box-shadow 0.25s ease, transform 0.25s ease;
-  -webkit-backdrop-filter: blur(var(--lg-blur)) var(--lg-filter, var(--lg-finish));
-  backdrop-filter: blur(var(--lg-blur)) var(--lg-filter, var(--lg-finish));
 }
 
 .module-card:hover .module-card-glass {
@@ -973,8 +911,6 @@ body {
 
   .sidebar-backdrop {
     background: rgb(9 24 19 / 0.34);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
   }
 }
 

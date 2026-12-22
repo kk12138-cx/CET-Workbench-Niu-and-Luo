@@ -12,9 +12,9 @@
 
 Whether you are memorizing vocabulary, doing past papers, or practicing writing, you can find the corresponding modules in this workbench to make your preparation more focused and efficient.
 
-## 🚀 First release: CET-4 study workbench
+## 🚀 Second release: CET-4 study workbench
 
-The first version lives in [`CET-4/`](./CET-4/) and is a runnable, interactive web workbench for CET-4 preparation, with warm editorial typography on a [Glisse](https://github.com/0kzh/glisse) Liquid Glass interface and a responsive layout for desktop and mobile. The interface copy is in Chinese.
+The Second version lives in [`CET-4/`](./CET-4/) and is a runnable, interactive web workbench for CET-4 preparation, with warm editorial typography on a [Glisse](https://github.com/0kzh/glisse) Liquid Glass interface and a responsive layout for desktop and mobile. The interface copy is in Chinese.
 
 - **Included**: dashboard, 80-word flashcard / word bank / quiz, 3 listening exercises (browser speech synthesis), 3 reading passages, 3 writing prompts, 3 translation prompts, progress report with badges, settings and localStorage persistence.
 - **Liquid Glass UI**: a detailed morning-colour wallpaper is genuinely refracted and dispersed by large panels, with dark-glass sidebar and audio player, glass progress bars and toasts. Buttons and options pull toward the pointer with a spring-back scale; cards stretch and bounce on press. The default is an almost clear "ultra" level; Settings offers four transparency levels (ultra / clear / standard / rich).

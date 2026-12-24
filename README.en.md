@@ -31,3 +31,7 @@ The Second version lives in [`CET-4/`](./CET-4/) and is a runnable, interactive 
   Then open <http://127.0.0.1:5173>.
 
 See **[CET-4/README.md](./CET-4/README.md)** for features, design notes, project structure, tests and known limitations (Chinese).
+
+## 📄 License
+
+This project is licensed under the [MIT License](./LICENSE). You are free to use, modify, distribute and commercialize it; please keep the copyright and license notices. Third-party dependencies and fonts remain under their respective licenses.
